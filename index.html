@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mimi, o Gato Siamês da Floresta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;background:#223}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.g{position:fixed;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.45);font-size:13px}
+#me{top:12px;left:12px;width:285px;padding:12px}#me h2{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.3)}
+.bar{height:8px;background:rgba(0,0,0,.3);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .5s}
+#er{display:flex;align-items:center;gap:8px;margin:8px 0}#emo{font-size:30px}#er>div{flex:1}
+#th{background:rgba(255,255,255,.22);border-radius:12px;padding:8px 10px;font-style:italic;margin:6px 0;min-height:36px}
+.mr{display:flex;align-items:center;gap:6px;font-size:11px;margin-top:3px}.mr span{width:78px}.mr b{width:30px;text-align:right;font-weight:500}.mr .bar{flex:1;height:5px}
+#dr{bottom:12px;left:12px;width:285px;max-height:38vh;display:flex;flex-direction:column}#dr h3{margin:0;padding:10px 12px 4px;font-size:14px}#dl,#ql{overflow:auto;padding:4px 10px 10px}#tabs{display:flex;gap:6px;padding:0 10px 4px}#tabs button{flex:1;font-size:12px;padding:4px 6px}#tabs button.sel{background:rgba(255,255,255,.35)}.pd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd54f;margin-right:5px;animation:pl2 1s infinite}@keyframes pl2{50%{opacity:.25;transform:scale(1.6)}}
+.en{background:rgba(255,255,255,.14);border-radius:10px;padding:7px 9px;margin-top:6px;cursor:pointer}.en .h{font-size:11px;opacity:.85}.en .x{display:none;margin-top:6px;font-size:12px}.en.open .x{display:block}.en img{width:90px;height:90px;border-radius:8px;display:block;margin-top:6px;background:#fff}
+.tag{padding:0 6px;border-radius:9px;background:rgba(0,0,0,.35);margin:0 4px}
+#tr{top:12px;right:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:min(520px,calc(100vw - 24px))}
+button,select,input{font:inherit;color:#fff;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px}button{cursor:pointer}button:hover{background:rgba(0,0,0,.5)}
+#md{top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,92vw);max-height:90vh;overflow:auto;padding:16px;display:none}#md label{display:block;margin:8px 0 2px;font-size:12px}#md input,#md select{width:100%}
+#md .r{display:flex;gap:8px}#md .r>div{flex:1}
+#ts{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);padding:10px 14px;background:rgba(160,30,30,.75);display:none;max-width:90vw;border-radius:12px;font-size:12px}
+.pulse{animation:pl 1s infinite;background:rgba(220,60,40,.7)}@keyframes pl{50%{transform:scale(1.08)}}
+#chat{bottom:14px;left:50%;transform:translateX(-50%);width:min(430px,60vw);padding:6px;display:flex;gap:6px;opacity:.7;transition:opacity .3s}#chat:focus-within,#chat:hover{opacity:1}#chat input{flex:1;min-width:0}#chat input::placeholder{color:rgba(255,255,255,.7)}
+button.on{background:rgba(220,60,40,.7)}
+#toys{bottom:14px;right:12px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;max-width:330px;justify-content:flex-end}#toys button,#toys select{padding:4px 8px;font-size:12px}
+#bagl{display:none;position:absolute;right:0;bottom:100%;margin-bottom:6px;background:rgba(0,0,0,.5);border-radius:12px;padding:8px 12px;min-width:200px;text-align:left;font-size:12px}
+#np{display:none;top:50%;left:50%;transform:translate(-50%,-50%);flex-direction:column;gap:8px;padding:12px;align-items:center;max-height:94vh}#npi{max-height:76vh;max-width:86vw;border-radius:8px}#npd{color:#fff;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px;text-decoration:none}
+#disc{display:none;top:70px;left:50%;transform:translateX(-50%);width:min(420px,90vw);padding:12px 14px;text-align:center;font-size:14px}
+#capt{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);width:min(92vw,50vh);text-align:center;font:800 28px/1.15 system-ui,sans-serif;color:#fff;text-shadow:0 0 6px #000,2px 2px 0 #000,-2px -2px 0 #000;opacity:0;transition:opacity .3s;pointer-events:none;display:none}
+#ttx{display:none;position:fixed;top:12px;right:12px}
+body.tt{background:#000}body.tt #capt,body.tt #ttx{display:block}body.tt #me,body.tt #dr,body.tt #tr,body.tt #chat,body.tt #toys,body.tt #ts,body.tt #md,body.tt #np,body.tt #disc{display:none!important}
+body.tt #c{inset:auto;left:50%;top:0;transform:translateX(-50%);width:min(100vw,56.25vh);height:100vh}
+#bd{display:none;top:50%;left:50%;transform:translate(-50%,-50%);flex-direction:column;gap:8px;padding:12px;align-items:center;max-height:94vh;z-index:5}#bdc{max-width:88vw;max-height:76vh;border-radius:10px}
+#tl{display:none;top:50%;left:50%;transform:translate(-50%,-50%);flex-direction:column;align-items:center;gap:8px;padding:12px;z-index:6}#tli{max-height:62vh;max-width:86vw;border-radius:8px;background:#fff}body.tt #bd{display:none!important}
+@media(max-width:700px){#toys{bottom:70px;right:8px}}
+@media(max-width:700px){#dr{display:none}#me{width:240px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="g" id="me"><h2>🐱 Mimi <span class="pill" id="mode">Demo</span></h2>
+<div id="er"><span id="emo">🧐</span><div><b id="en">curioso</b><div class="bar"><i id="eb"></i></div></div></div>
+<div class="mr" style="font-size:12px"><span>🍖 Fome</span><div class="bar" style="height:8px"><i id="hb"></i></div><b id="hp"></b></div>
+<div id="fz" style="display:none;font-size:11px;margin:2px 0;opacity:.95"></div><div id="th">…</div><div id="mini"></div></div>
+<div class="g" id="dr"><h3>📖 Diário de Internet <span id="sv" style="font-size:11px;font-weight:400;opacity:.9;margin-left:4px"></span><button id="clr" title="Apagar memória" style="float:right;padding:0 8px;font-size:12px">🗑</button><button id="bki" title="Importar backup (.json)" style="float:right;padding:0 8px;font-size:12px;margin-right:4px">⬆</button><button id="bkx" title="Baixar backup (.json)" style="float:right;padding:0 8px;font-size:12px;margin-right:4px">⬇</button></h3><div id="tabs"><button id="tabD" class="sel">📓 Diário</button><button id="tabQ">🧠 Perguntas (0)</button><button id="tabC">💡 Conclusões (0)</button></div><div id="dl"></div><div id="ql" style="display:none"></div><div id="ccl" style="display:none;overflow:auto;padding:4px 10px 10px"></div></div>
+<div class="g" id="tr"><span id="wx" title="Clima">☀️</span><span id="cd">⏳ …</span><button id="snd" title="Sons">🔊</button><button id="vox" title="Voz">🗣</button><button id="wxb">🌦 Clima</button><button id="cinb">🎬 Cinema: on</button><button id="birds">🐦 Passarinhos</button><button id="feed">🍖 Alimentar</button><button id="force">⏭ Forçar próxima ação</button><button id="gear">⚙️</button></div>
+<div class="g" id="md"><h3 style="margin:0 0 6px">⚙️ Configurações</h3>
+<label>Modo</label><select id="f_mode"><option value="demo">Demo (offline)</option><option value="real">IA Real (ao vivo)</option></select>
+<label>Provedor</label><select id="f_prov"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select>
+<label>Chave Gemini (AIza… ou AQ.…)</label><input id="f_gk" type="password" autocomplete="off">
+<label>Chave OpenAI</label><input id="f_ok" type="password" autocomplete="off">
+<label>Chave Tavily (busca na web)</label><input id="f_tk" type="password" autocomplete="off">
+<label>Modelo (opcional, vazio = automático)</label><input id="f_model" placeholder="ex: gemini-2.5-flash">
+<label>Personalidade da Mimi</label><select id="f_pers"><option value="curiosa">Curiosa Fofa</option><option value="sarcastica">Gata Sarcástica/Filósofa</option><option value="cientista">Cientista Maluca</option><option value="preguicosa">Gata Preguiçosa</option></select>
+<div class="r"><div><label>Intervalo mín (s)</label><input id="f_min" type="number" min="5"></div><div><label>Intervalo máx (s)</label><input id="f_max" type="number" min="5"></div></div>
+<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button id="cancel">Cancelar</button><button id="save">Salvar</button></div></div>
+<div class="g" id="chat"><input id="ci" maxlength="120" placeholder="Sugira um tema: Mimi, pesquisa sobre buracos negros…" autocomplete="off"><button id="cs">Enviar</button></div>
+<div class="g" id="toys"><div id="bagl"></div><button id="lasb" title="Ponteiro laser">🔴 Laser</button><button id="yarnb">🧶 Novelo</button><button id="salm">🐟 Salmão</button><button id="bagb">🎒 0</button><button id="newsb">📰 Jornal</button><button id="ttb">📱 TikTok</button><button id="detb">🕵 Detetive</button><button id="filmb">🎞 Filme</button><button id="tlb">⏱ Timelapse</button><button id="treatb">🐠 Petisco</button><select id="seas"><option value="verao">🌿 Verão</option><option value="primavera">🌸 Primavera</option><option value="outono">🍂 Outono</option><option value="inverno">❄️ Inverno</option><option value="neon">🌃 Neon</option></select></div>
+<div class="g" id="np"><img id="npi" alt="O Miau Diário"><div style="display:flex;gap:8px"><a id="npd" download="o-miau-diario.png">⬇ Baixar PNG</a><button id="npc">Fechar</button></div></div>
+<div class="g" id="bd"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px"><b>🕵 Quadro de Detetive — como o raciocínio da Mimi evoluiu</b><button id="bdx">✖</button></div><canvas id="bdc"></canvas></div>
+<div class="g" id="tl"><img id="tli" alt=""><div id="tlc"></div></div>
+<div class="g" id="disc"></div><div id="capt"></div><button id="ttx">✖ Sair do modo TikTok</button>
+<div class="g" id="ts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pk=a=>a[Math.floor(Math.random()*a.length)],cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sl=ms=>new Promise(r=>setTimeout(r,ms));
+// ===== config =====
+const D={mode:'demo',prov:'gemini',gk:'',ok:'',tk:'',model:'',min:25,max:50,pers:'curiosa'};let cfg={...D};
+try{cfg={...D,...JSON.parse(localStorage.getItem('mimi_cfg')||'{}')}}catch(e){}
+const F=['mode','prov','gk','ok','tk','model','min','max','pers'];
+function toast(m){const t=$('#ts');t.textContent='⚠️ '+m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',9000)}
+$('#gear').onclick=()=>{F.forEach(k=>$('#f_'+k).value=cfg[k]);$('#md').style.display='block'};
+$('#cancel').onclick=()=>$('#md').style.display='none';
+$('#save').onclick=()=>{F.forEach(k=>{let v=$('#f_'+k).value.trim();cfg[k]=(k==='min'||k==='max')?Math.max(5,+v||D[k]):v});if(cfg.max<cfg.min)cfg.max=cfg.min;try{localStorage.setItem('mimi_cfg',JSON.stringify(cfg))}catch(e){}gm=null;$('#md').style.display='none';hud();if(!PERS[cfg.pers])cfg.pers='curiosa';say(PERS[cfg.pers].hi)};
+// ===== áudio, voz e personalidades =====
+let nightK=0;const A={snd:true,vox:true};try{Object.assign(A,JSON.parse(localStorage.getItem('mimi_audio')||'{}'))}catch(e){}
+const PERS={
+curiosa:{desc:'uma gata siamesa muito curiosa, fofa e animada, que fala com ternura e usa miaus',pitch:1.9,rate:1.1,k:1,rk:1,hi:'Miau! Estou curiosa de novo! 🐾',pre:[],suf:[]},
+sarcastica:{desc:'uma gata siamesa sarcástica e filósofa, que faz comentários irônicos e reflexões profundas sobre a existência felina',pitch:1.2,rate:.95,k:1.1,rk:1,hi:'Ah, que ótimo. Mais um dia de existência.',pre:['Ah, claro...','Que surpresa...','Fascinante, né.','Filosofando:'],suf:['...como se isso importasse.','Enfim, o vazio é fofinho.']},
+cientista:{desc:'uma gata siamesa cientista maluca e hiperativa, que grita EUREKA, fala de hipóteses e experimentos e ri de forma excêntrica',pitch:1.6,rate:1.3,k:.8,rk:.7,hi:'EUREKA! Hora de experimentos! Muahaha!',pre:['EUREKA!','Hipótese:','Segundo meus cálculos...','Experimento número '+Math.floor(rnd(1,99))+':'],suf:['Muahahaha!','Anotando nos meus papéis!']},
+preguicosa:{desc:'uma gata siamesa preguiçosa e sonolenta, que boceja, fala devagar e sempre quer voltar a dormir',pitch:1,rate:.75,k:1.5,rk:1.6,hi:'Hmm... *bocejo* ...acordei. Ainda é cedo.',pre:['*bocejo*','Hmmm...','Ahh...'],suf:['...mas dá sono.','Será que posso dormir agora?']}};
+const P_=()=>PERS[cfg.pers]||PERS.curiosa;
+function persona(t,force){const p=P_();if(!p.pre.length||(!force&&Math.random()>.35))return t;return Math.random()<.5?pk(p.pre)+' '+t:t+' '+pk(p.suf)}
+function speak(t){if(!A.vox||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF*]/gu,'').trim());if(!u.text)return;const p=P_();u.lang='pt-BR';u.pitch=p.pitch;u.rate=p.rate;const v=speechSynthesis.getVoices().filter(x=>/^pt/i.test(x.lang));u.voice=v.find(x=>/female|feminina|maria|luciana|francisca|google/i.test(x.name))||v[0]||null;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const snd=(()=>{let ac=null,mg=null,nb=null,lM=-9,lP=-99;
+ const init=()=>{if(ac){ac.resume&&ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.5;mg.connect(ac.destination)}catch(e){}};
+ ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,init,{once:true}));
+ const ok=()=>ac&&A.snd&&ac.state==='running',noise=()=>nb||(nb=(()=>{const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})());
+ return{
+ meow(p=1){if(!ok()||ac.currentTime-lM<2.5)return;const t=lM=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='triangle';f.type='bandpass';f.frequency.value=1400;f.Q.value=2;
+  o.frequency.setValueAtTime(520*p,t);o.frequency.linearRampToValueAtTime(900*p,t+.15);o.frequency.linearRampToValueAtTime(560*p,t+.5);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(f);f.connect(g);g.connect(mg);o.start(t);o.stop(t+.6)},
+ key(){if(!ok())return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=rnd(1800,2600);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.04)},
+ brush(){if(!ok())return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise();f.type='bandpass';f.frequency.setValueAtTime(1800,t);f.frequency.linearRampToValueAtTime(3200,t+.15);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.2);s.connect(f);f.connect(g);g.connect(mg);s.start(t);s.stop(t+.25)},
+ purr(d=2.2,force){if(!ok()||(!force&&ac.currentTime-lP<10))return;const t=lP=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),am=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain(),env=ac.createGain();
+  s.buffer=noise();s.loop=true;f.type='lowpass';f.frequency.value=450;am.gain.value=.15;l.frequency.value=24;lg.gain.value=.15;l.connect(lg);lg.connect(am.gain);
+  env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(3,t+.4);env.gain.setValueAtTime(3,t+Math.max(.5,d-.5));env.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f);f.connect(am);am.connect(env);env.connect(mg);s.start(t);l.start(t);s.stop(t+d+.1);l.stop(t+d+.1)},
+ chirp(){if(!ok())return;const t=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.09;o.frequency.value=4300+rnd(-100,100);g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(.05,s+.015);g.gain.linearRampToValueAtTime(.0001,s+.05);o.connect(g);g.connect(mg);o.start(s);o.stop(s+.06)}},
+ emo(k){if(k==='feliz')this.purr(2.2);else if(k==='empolgado')this.meow(1.3);else if(k==='desconfiado')this.meow(.75);else if(k==='curioso'&&Math.random()<.35)this.meow(1.1)}}})();
+setInterval(()=>{if(nightK>.55&&!raining&&Math.random()<.7)snd.chirp()},1100);
+function audBtn(){$('#snd').textContent=A.snd?'🔊':'🔇';$('#vox').textContent=A.vox?'🗣':'🤐';try{localStorage.setItem('mimi_audio',JSON.stringify(A))}catch(e){}}
+$('#snd').onclick=()=>{A.snd=!A.snd;audBtn()};$('#vox').onclick=()=>{A.vox=!A.vox;if(!A.vox&&'speechSynthesis' in window)speechSynthesis.cancel();audBtn()};audBtn();
+// ===== emoções / HUD =====
+const E={curioso:['🧐','#4fc3f7'],feliz:['😸','#ffd54f'],pensativo:['🤔','#b39ddb'],empolgado:['🤩','#ff8a65'],sonolento:['😴','#90a4ae'],desconfiado:['😾','#a1887f']};
+let hunger=20,foodLeft=0,hungry=false,noBeg=0;
+let emo='curioso';const lv={};for(const k in E){lv[k]=12;$('#mini').insertAdjacentHTML('beforeend',`<div class="mr"><span>${E[k][0]} ${k}</span><div class="bar"><i id="m_${k}" style="background:${E[k][1]}"></i></div><b id="p_${k}"></b></div>`)}
+function setEmo(k){if(!E[k])k='curioso';emo=k;lv[k]=Math.min(100,lv[k]+50);snd.emo(k)}
+function say(t){t=persona(t);$('#th').textContent='💭 '+t;speak(t);speakT=3.2;capt(t)}
+function hudH(){const b=$('#hb');b.style.width=hunger+'%';b.style.background=`hsl(${120-hunger*1.2},70%,50%)`;$('#hp').textContent=Math.round(hunger)+'%';$('#feed').classList.toggle('pulse',hunger>=70&&foodLeft<=0)}
+function hud(){hudH();for(const k in E){if(k!==emo)lv[k]=Math.max(5,lv[k]-1.2);else lv[k]=Math.max(lv[k],50)}
+ $('#emo').textContent=E[emo][0];$('#en').textContent=emo;const b=$('#eb');b.style.width=lv[emo]+'%';b.style.background=E[emo][1];
+ const s=Object.values(lv).reduce((a,b)=>a+b,0);for(const k in E){$('#m_'+k).style.width=lv[k]+'%';$('#p_'+k).textContent=Math.round(lv[k]/s*100)+'%'}
+ $('#mode').textContent=cfg.mode==='real'?'IA Real ('+(cfg.prov==='openai'?'OpenAI':'Gemini')+')':'Demo'}
+setInterval(hud,700);hud();
+const hist=[];
+function addEntry(e){const d=document.createElement('div');d.className='en';const em=E[e.emocao]?e.emocao:'curioso';
+ d.innerHTML=`<div class="h">${esc(e.time)}<span class="tag">${e.live?'ao vivo':'demo'}</span>${e.user?'<span class="tag">pedido 💬</span>':''}${e.disc?'<span class="tag">⭐ descoberta</span>':''}${e.inner?'<span class="tag">🧠 dúvida</span>':''}${E[em][0]} ${em}</div><b>${esc(e.q)}</b><div class="x"><div>📚 ${esc(e.resumo)}</div><div style="margin-top:4px">💭 <i>${esc(e.pensamento)}</i></div><img alt="pintura" ${e.thumb?`src="${e.thumb}"`:'hidden'}></div>`;
+ d.onclick=()=>d.classList.toggle('open');$('#dl').prepend(d);e.el=d}
+const idb=(()=>{let db=null;const open=()=>db?Promise.resolve(db):new Promise((res,rej)=>{try{const r=indexedDB.open('mimi',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(db=r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+ return{set:(k,v)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})),get:k=>open().then(d=>new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))}})();
+let memReady=false,pendSave=false;
+function persist(k,v){let ok=false;try{localStorage.setItem(k,v);ok=true}catch(e){}return idb.set(k,v).then(()=>true,()=>ok)}
+async function readMem(k){let a=null,b=null;try{a=localStorage.getItem(k)}catch(e){}try{b=await idb.get(k)}catch(e){}return[a,b]}
+function svChip(ok,msg){const e=$('#sv');e.textContent=ok?'💾 salvo · '+hist.length:'⚠ não salvou';e.title=msg||(ok?'Diário gravado neste navegador':'');e.style.color=ok?'':'#ffab91';if(!ok)toast('Não consegui salvar o diário neste navegador'+(msg?' ('+msg+')':'')+'. Use o botão ⬇ do diário para baixar um backup.')}
+const slim=h=>{const{el,...r}=h;if(r.thumb)delete r.art;return r};
+async function save(){if(!memReady){pendSave=true;return}let n=hist.length,ok=false,err='';
+ while(n>0&&!ok){try{ok=await persist('mimi_diary',JSON.stringify(hist.slice(-n).map(slim)))}catch(x){err=String(x)}if(!ok)n=Math.floor(n*.6)}
+ svChip(n>0&&ok,err||(ok?'':'armazenamento bloqueado ou cheio'))}
+function diary(e){hist.push(e);if(hist.length>200){const o=hist.shift();o.el&&o.el.remove()}addEntry(e);save()}
+function mkThumb(){const c=document.createElement('canvas');c.width=160;c.height=120;c.getContext('2d').drawImage(ec,0,0,160,120);return c.toDataURL('image/jpeg',.75)}
+function saveEasel(){try{persist('mimi_easel',ec.toDataURL('image/jpeg',.85))}catch(x){}}
+const parseD=s=>{try{const a=JSON.parse(s||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+// ===== perguntas internas (curiosidade encadeada) =====
+const inq=[];
+const qNorm=s=>String(s||'').toLowerCase().replace(/[^a-zà-ú0-9 ]/g,'').trim();
+const qKnown=q=>inq.some(x=>qNorm(x.q)===qNorm(q))||hist.some(h=>qNorm(h.q)===qNorm(q));
+function saveInq(){try{persist('mimi_inq',JSON.stringify(inq))}catch(e){}}
+function renderInq(){const open=inq.filter(x=>x.status==='open'),done=inq.filter(x=>x.status==='done').reverse(),l=$('#ql');$('#tabQ').textContent='🧠 Perguntas Internas ('+open.length+')';l.innerHTML='';
+ [...open,...done].forEach(x=>{const d=document.createElement('div');d.className='en';
+  d.innerHTML=x.status==='open'?`<div class="h"><span class="pd"></span>🔍 Investigando... · ${esc(x.t)}</div><b>${esc(x.q)}</b>`:`<div class="h">✅ Descoberto! · ${esc(x.tDone||x.t)}</div><b>${esc(x.q)}</b><div class="x"><div>📚 ${esc(x.answer||'')}</div><div style="margin-top:4px">💭 <i>${esc(x.thought||'')}</i></div></div>`;
+  if(x.status==='done')d.onclick=()=>d.classList.toggle('open');l.appendChild(d)});
+ if(!inq.length)l.innerHTML='<div style="padding:8px;font-size:12px;opacity:.85">Ainda sem dúvidas… elas nascem depois das pesquisas. 🐾</div>'}
+function addInternal(list,from){let n=inq.filter(x=>x.status==='open').length,added=0;for(const q0 of list||[]){const q=String(q0||'').trim();if(q.length<8||q.length>180||qKnown(q)||n>=5)continue;inq.push({id:Date.now()+added,q,status:'open',t:nowS(),from:from||null});n++;added++}if(added){saveInq();renderInq()}return added}
+function tab(w){for(const[id,k]of[['dl','d'],['ql','q'],['ccl','c']])$('#'+id).style.display=w===k?'':'none';for(const[id,k]of[['tabD','d'],['tabQ','q'],['tabC','c']])$('#'+id).classList.toggle('sel',w===k)}
+$('#tabD').onclick=()=>tab('d');$('#tabQ').onclick=()=>tab('q');$('#tabC').onclick=()=>tab('c');tab('d');$('#tabQ').onclick=()=>tab('q');tab('d');
+const DEMOQ=[
+['Se o ronronar ajuda a curar ossos, dá para ronronar para um osso quebrado ficar bom?','Vibrações de 25 a 50 Hz estimulam a regeneração óssea em estudos, mas ronronar não substitui o veterinário.','Vou ronronar mais perto da minha patinha, só por precaução.'],
+['Os peixes dormem? Será que eles sonham com gatos?','Muitos peixes descansam com o metabolismo reduzido, sem fechar os olhos, porque não têm pálpebras.','Peixes sem pálpebras vigiam até dormindo. Suspeito.'],
+['Pássaros migratórios dormem enquanto voam?','Algumas aves, como as fragatas, cochilam por segundos ou com metade do cérebro por vez durante o voo.','Metade do cérebro dormindo... isso explica muita coisa sobre mim.'],
+['Será que os gatos enxergam o laser vermelho como vermelho?','Gatos enxergam poucas cores e o vermelho parece acinzentado, mas o movimento e o brilho disparam o instinto de caça.','Então não é a cor, é a vibe do ponto.'],
+['Por que gatos preferem caixas pequenas demais para eles?','Espaços apertados dão sensação de segurança e ajudam a manter o calor do corpo.','Apertar-se é um abraço de papelão.'],
+['Se a Lua se afasta, um dia ela some do céu?','Ela se afasta 3,8 cm por ano, então ainda ficará visível por bilhões de anos, só um pouco menor.','Tenho tempo de sobra para tirar mais sonecas.'],
+['Se ratos riem, eles contam piadas sobre gatos?','As risadas ultrassônicas acontecem na brincadeira e nas cócegas, e ratos gostam de quem as provoca.','Não quero saber o que dizem de mim.'],
+['Por que borboletas bebem lágrimas de animais?','Algumas borboletas bebem lágrimas para obter sais e proteínas que faltam no néctar.','Vou chorar de propósito para atrair uma amiga.'],
+['Por que o céu é azul de dia se o Sol é amarelo?','A luz azul se espalha mais na atmosfera, e por isso vemos o céu azul.','O céu azul é só o Sol espalhando a luz. Fofo.']];
+function demoQ(c){const k=DEMOQ.find(x=>x[0]===c.q);return[c.q,k?k[1]:'Modo Demo: não consigo buscar de verdade, mas guardei a dúvida! Ative a IA Real (⚙️) para eu investigar ao vivo.',k?k[2]:'Preciso de internet de verdade para resolver esse mistério...',k?'feliz':'pensativo',guessDraw(c.q)]}
+function demoFollow(demo){const out=[],i=DEMO.indexOf(demo);if(i>=0&&DEMOQ[i]&&!qKnown(DEMOQ[i][0]))out.push(DEMOQ[i][0]);
+ const pool=DEMOQ.filter(x=>!qKnown(x[0])&&!out.includes(x[0])).sort(()=>Math.random()-.5),want=1+Math.floor(Math.random()*2);while(out.length<want&&pool.length)out.push(pool.pop()[0]);return out}
+async function loadMem(){try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  persist('mimi_probe','1').then(ok=>{if(!ok)svChip(false,'armazenamento bloqueado pelo navegador')});
+  const[a,b]=await readMem('mimi_diary'),A1=parseD(a),B1=parseD(b),arr=B1.length>A1.length?B1:A1;
+  if((a&&!A1.length)||(b&&!B1.length))persist('mimi_diary_bak',a||b);
+  arr.forEach(e=>{try{if(e&&e.q){hist.push(e);addEntry(e)}}catch(x){}});
+  const[ea,eb]=await readMem('mimi_easel'),u=ea||eb;if(u){const im=new Image();im.onload=()=>{ex.drawImage(im,0,0,512,384);etex.needsUpdate=true};im.src=u}
+  const[pa,pb]=await readMem('mimi_pack');try{const p2=JSON.parse(pa||pb||'[]');if(Array.isArray(p2)&&p2.length>=pack.length)pack=p2}catch(x){}
+  {const[qa,qb]=await readMem('mimi_inq'),Q1=parseD(qa),Q2=parseD(qb);(Q2.length>Q1.length?Q2:Q1).forEach(x=>{if(x&&x.q)inq.push(x)});renderInq()}{const[ca,cb]=await readMem('mimi_concl'),C1=parseD(ca),C2=parseD(cb);(C2.length>C1.length?C2:C1).forEach(x=>{if(x&&x.t)concl.push(x)});renderConcl()}hist.forEach(h=>unlockWorld(h.q+' '+h.resumo,false));updFocus(true);buildGallery();wear();bagUpd();const l=hist.filter(h=>!h.disc).slice(-1)[0];if(l&&!l.thumb)last=l;if(hist.length)say('Voltei! Lembro de '+hist.length+' pesquisas no meu diário.')}catch(x){console.error(x)}
+ memReady=true;if(pendSave||hist.length)save();else svChip(true)}
+$('#clr').onclick=e=>{e.stopPropagation();if(confirm('Apagar o diário, as perguntas internas e o quadro da Mimi?')){['mimi_diary','mimi_easel','mimi_inq','mimi_concl'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}idb.set(k,'').catch(()=>{})});hist.length=0;$('#dl').innerHTML='';inq.length=0;renderInq();concl.length=0;renderConcl();hfocus=null;showFocus();wear();blank();last=null;buildGallery();svChip(true)}};
+$('#bkx').onclick=e=>{e.stopPropagation();const data={v:2,diary:hist.map(slim),easel:ec.toDataURL('image/jpeg',.85),pack,inq,concl,season:seas,t:Date.now()},u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='mimi-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+const bkf=document.createElement('input');bkf.type='file';bkf.accept='.json,application/json';$('#bki').onclick=e=>{e.stopPropagation();bkf.click()};
+bkf.onchange=()=>{const f=bkf.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t),d=Array.isArray(j)?j:j.diary;if(!Array.isArray(d))throw new Error('arquivo inválido');hist.length=0;$('#dl').innerHTML='';d.forEach(x=>{if(x&&x.q){hist.push(x);addEntry(x)}});
+  if(j.easel){const im=new Image();im.onload=()=>{ex.drawImage(im,0,0,512,384);etex.needsUpdate=true;saveEasel()};im.src=j.easel}if(Array.isArray(j.pack)){pack=j.pack;savePack();bagUpd()}if(Array.isArray(j.inq)){inq.length=0;j.inq.forEach(x=>x&&x.q&&inq.push(x));saveInq();renderInq()}if(Array.isArray(j.concl)){concl.length=0;j.concl.forEach(x=>x&&x.t&&concl.push(x));saveConcl();renderConcl()}buildGallery();wear();save();say('Backup restaurado! Lembro de '+hist.length+' pesquisas.')}).catch(e=>toast('Backup inválido: '+e.message));bkf.value=''};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ===== dados demo =====
+const DEMO=[
+['Por que gatos ronronam quando estão felizes?','O ronronar vibra entre 25 e 150 Hz e pode ajudar gatos a se acalmarem e até a cicatrizar ossos.','Então eu sou um massageador natural. Brrrr.','feliz','flor'],
+['Quantos peixes existem nos oceanos do mundo?','Há mais de 35 mil espécies de peixes conhecidas, e algumas vivem em profundidades sem nenhuma luz.','Tanto peixe e eu só ganho ração!','empolgado','peixe'],
+['Como os pássaros sabem para onde migrar?','Aves usam o campo magnético da Terra, as estrelas e o relevo para se orientar em viagens de milhares de km.','Elas têm GPS no bico. Suspeito.','desconfiado','passaro'],
+['Por que a luz do laser fascina tanto os gatos?','Pontos de luz em movimento disparam o instinto de caça, mas como nunca há presa, a frustração é real.','Eu NUNCA vou pegar aquele ponto vermelho...','empolgado','laser'],
+['Por que gatos adoram caixas de papelão?','Caixas dão sensação de abrigo e reduzem o estresse; um estudo mostrou gatos mais calmos com caixas disponíveis.','Se cabe, eu sento. Ciência confirma.','feliz','caixa'],
+['A Lua está se afastando da Terra?','A Lua se afasta cerca de 3,8 cm por ano, medida por espelhos deixados pelos astronautas.','Um dia ela vai ficar longe demais para eu encarar.','pensativo','lua'],
+['Como os ratos conseguem rir quando fazem cócegas?','Ratos emitem risadinhas ultrassônicas ao brincar, que humanos não ouvem sem equipamento.','Eles riem de mim em frequências secretas...','desconfiado','rato'],
+['Como as borboletas sentem o gosto das coisas?','Borboletas têm receptores de sabor nas patas e provam as plantas só de pousar nelas.','Provar com as patas? Isso explica tudo sobre mim.','curioso','borboleta'],
+['Por que o céu fica laranja no entardecer?','A luz do sol atravessa mais atmosfera e as cores azuis se espalham, deixando vermelho e laranja.','Hora da soneca na grama dourada...','sonolento','lua']];
+let dl=[];function demoPick(){if(!dl.length){const seen=new Set(hist.map(h=>h.q));dl=DEMO.filter(x=>!seen.has(x[0]));if(!dl.length)dl=DEMO.slice();dl.sort(()=>Math.random()-.5)}return dl.pop()}
+const THEMES=['espaço sideral','fundo do mar','invenções','comida e culinária','fenômenos climáticos','comportamento humano','história antiga','robôs e tecnologia','plantas e cogumelos','ilusões de ótica','animais exóticos','cultura pop'];
+const DRAWS=['peixe','passaro','laser','caixa','lua','rato','borboleta','flor'];
+// ===== IA real =====
+const API='https://generativelanguage.googleapis.com/v1beta';let gm=null,gBest=null;const gBad=new Set();
+const oldM=n=>{const v=(n.match(/gemini-(\d+)(?:\.\d+)?/)||[])[1];return !!v&&+v<3};
+// Atenção: as chaves novas (AQ.…) só funcionam no cabeçalho x-goog-api-key.
+// Se forem para a URL (?key=), a API responde 404. A rota ?key= fica só como reserva para chaves AIza.
+async function gFetch(url,opts={}){
+ try{return await fetch(url,opts)}catch(e){
+  if(/^AQ\./i.test(cfg.gk))throw new Error('Conexão com o Gemini bloqueada (CORS). A chave AQ. exige o cabeçalho x-goog-api-key, então abra o arquivo por http://localhost ou desative bloqueadores/VPN. Detalhe: '+e.message);
+  const h={...(opts.headers||{})};delete h['x-goog-api-key'];h['Content-Type']='text/plain';
+  try{return await fetch(url+(url.includes('?')?'&':'?')+'key='+encodeURIComponent(cfg.gk),{...opts,headers:h})}
+  catch(e2){throw new Error('Falha de conexão com o Gemini (CORS/rede). Desative bloqueadores de anúncios/VPN ou abra o arquivo por http://localhost. Detalhe: '+e2.message)}}}
+async function gModels(){if(gm)return gm;const r=await gFetch(API+'/models?pageSize=100',{headers:{'x-goog-api-key':cfg.gk}});if(!r.ok)throw new Error('Gemini (listar modelos) erro '+r.status+': '+(await r.text()).slice(0,140));
+ const j=await r.json();gm=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini/.test(m.name)&&!/tts|image|embed|aqa|live|audio|robot|computer|exp|pro/.test(m.name)).map(m=>m.name.replace(/^models\//,'')).filter(n=>!oldM(n));
+ const sc=n=>(/flash/.test(n)?1000:0)-(/lite/.test(n)?100:0)+parseFloat((n.match(/(\d+(\.\d+)?)/)||[0])[0])*10;gm.sort((a,b)=>sc(b)-sc(a));return gm}
+const gcall=(m,p,th)=>gFetch(`${API}/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':cfg.gk},body:JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{responseMimeType:'application/json',temperature:1.1,...(th?{thinkingConfig:{thinkingBudget:0}}:{})}})});
+async function gem(p){if(!cfg.gk)throw new Error('Chave Gemini ausente');let list=[];if(gBest)list.push(gBest);const cm=cfg.model&&cfg.model.replace(/^models\//,'');if(cm&&!oldM(cm))list.push(cm);
+ try{list=list.concat(await gModels())}catch(e){if(!list.length)throw e}
+ let err;let cand=[...new Set(list)].filter(m=>!gBad.has(m)).slice(0,6);if(!cand.length){gBad.clear();cand=[...new Set(list)].slice(0,6)}
+ for(let i=0;i<cand.length;i++){const m=cand[i];
+  let r=await gcall(m,p,1);if(r.status===400)r=await gcall(m,p,0);
+  if(r.ok){const j=await r.json();gBest=m;return j.candidates[0].content.parts.map(x=>x.text||'').join('')}
+  const t=await r.text();err=`Gemini ${m}: erro ${r.status} ${t.slice(0,140)}`;if(r.status===404||r.status===429)gBad.add(m);
+  if(r.status===404){const s=t.match(/use\s+(?:models\/)?([a-z0-9.\-]+)/i);if(s&&!cand.includes(s[1]))cand.push(s[1])}
+  if(![503,429,404].includes(r.status))break}
+ throw new Error(err||'Nenhum modelo Gemini disponível')}
+async function oai(p){if(!cfg.ok)throw new Error('Chave OpenAI ausente');const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+cfg.ok},body:JSON.stringify({model:(cfg.model||'gpt-4o-mini').replace(/^models\//,''),temperature:1.1,response_format:{type:'json_object'},messages:[{role:'user',content:p}]})});
+ if(!r.ok)throw new Error('OpenAI erro '+r.status+': '+(await r.text()).slice(0,140));return(await r.json()).choices[0].message.content}
+async function aiJSON(p){const t=await(cfg.prov==='openai'?oai:gem)(p);try{return JSON.parse(t.replace(/```json|```/g,'').trim())}catch(e){throw new Error('Resposta da IA não é JSON válido')}}
+async function tavily(q){if(!cfg.tk)throw new Error('Chave Tavily ausente');const r=await fetch('https://api.tavily.com/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:cfg.tk,query:q,max_results:3,include_answer:true,search_depth:'basic'})});
+ if(!r.ok)throw new Error('Tavily erro '+r.status+': '+(await r.text()).slice(0,140));const j=await r.json();return((j.answer||'')+'\n'+(j.results||[]).map(x=>x.title+': '+(x.content||'').slice(0,300)).join('\n')).slice(0,1500)}
+// ===== cena 3D =====
+const cv=$('#c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,200),DAY=new THREE.Color(0x87ceeb),DUSK=new THREE.Color(0xff8a65),col=new THREE.Color();
+S.background=col;S.fog=new THREE.Fog(0x87ceeb,28,75);
+const hemi=new THREE.HemisphereLight(0xffffff,0x446633,.7),sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(8,14,6);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16});S.add(hemi,sun);
+const M=(c,o)=>new THREE.MeshLambertMaterial({color:c,...o}),B=(g,m,x,y,z,p)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;(p||S).add(o);return o};
+// viga reta entre dois pontos (madeira sem torção)
+const beam=(a,b,w,d,m,p)=>{const A=new THREE.Vector3(a[0],a[1],a[2]),Z=new THREE.Vector3(b[0],b[1],b[2]),v=new THREE.Vector3().subVectors(Z,A),L=v.length(),o=new THREE.Mesh(new THREE.BoxGeometry(w,L,d),m);o.position.copy(A).add(Z).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());o.castShadow=true;o.receiveShadow=true;(p||S).add(o);return o};
+const gr=B(new THREE.CircleGeometry(20,40),M(0x5fa04e),0,0,0);gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;gr.castShadow=false;
+const leaves=[];for(let i=0;i<30;i++){const a=i/30*6.28+rnd(-.1,.1),r=rnd(11,18),x=Math.cos(a)*r,z=Math.sin(a)*r,h=rnd(1,1.8);B(new THREE.CylinderGeometry(.25,.35,2*h,6),M(0x6b4a2b),x,h,z);
+ for(let j=0;j<3;j++){const lm=M(j%2?0x2e7d32:0x388e3c);leaves.push(lm);B(new THREE.ConeGeometry(2.1-j*.5,2.2,8),lm,x,2*h+j*1.1,z)}}
+for(let i=0;i<8;i++){const a=rnd(0,6.28),r=rnd(4,9);const o=B(new THREE.DodecahedronGeometry(rnd(.3,.7)),M(0x8d8d8d),Math.cos(a)*r,.2,Math.sin(a)*r+3);o.rotation.set(rnd(0,3),rnd(0,3),0)}
+for(let i=0;i<45;i++){const a=rnd(0,6.28),r=rnd(2,10),x=Math.cos(a)*r,z=Math.sin(a)*r+2;B(new THREE.CylinderGeometry(.02,.02,.4,4),M(0x2e7d32),x,.2,z);B(new THREE.SphereGeometry(.1,6,6),M(pk([0xff6f91,0xffd54f,0xffffff,0xba68c8])),x,.45,z)}
+// escrivaninha (esq)
+const wood=M(0x8d5a2b);B(new THREE.BoxGeometry(3,.15,1.6),wood,-5,1.2,-1);
+for(const[dx,dz]of[[-1.4,-.7],[1.4,-.7],[-1.4,.7],[1.4,.7]])B(new THREE.BoxGeometry(.12,1.2,.12),wood,-5+dx,.6,-1+dz);
+const red=M(0xc0392b);B(new THREE.BoxGeometry(1.1,.15,1.1),red,-5,.7,.8);B(new THREE.BoxGeometry(1.1,1,.12),red,-5,1.25,1.3);
+for(const[dx,dz]of[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]])B(new THREE.BoxGeometry(.08,.7,.08),red,-5+dx,.35,.8+dz);
+B(new THREE.BoxGeometry(1.8,1.1,.1),M(0x222222),-5,2.15,-1.4);B(new THREE.BoxGeometry(.2,.4,.2),M(0x222222),-5,1.45,-1.4);B(new THREE.BoxGeometry(1.2,.05,.4),M(0x333333),-5,1.3,-.6);
+const sc=document.createElement('canvas');sc.width=512;sc.height=320;const sx=sc.getContext('2d'),stex=new THREE.CanvasTexture(sc);
+B(new THREE.PlaneGeometry(1.65,.95),new THREE.MeshBasicMaterial({map:stex}),-5,2.15,-1.34).castShadow=false;
+// cavalete (dir)
+const ec=document.createElement('canvas');ec.width=512;ec.height=384;const ex=ec.getContext('2d'),etex=new THREE.CanvasTexture(ec);function blank(){ex.fillStyle='#fffdf5';ex.fillRect(0,0,512,384);etex.needsUpdate=true}blank();
+// cavalete: madeiras retas, verticais e simétricas
+beam([3.78,0,-1.15],[3.78,3.25,-1.15],.1,.1,wood);beam([6.22,0,-1.15],[6.22,3.25,-1.15],.1,.1,wood);
+beam([5,0,-2.4],[5,2.8,-1.2],.09,.09,wood);
+B(new THREE.BoxGeometry(2.62,.08,.1),wood,5,3.2,-1.15);B(new THREE.BoxGeometry(2.54,.08,.1),wood,5,.32,-1.15);
+B(new THREE.BoxGeometry(2.64,.09,.42),wood,5,1.36,-.92);B(new THREE.BoxGeometry(2.64,.07,.06),wood,5,1.44,-.73);
+B(new THREE.BoxGeometry(2.3,1.85,.08),wood,5,2.3,-1.05);B(new THREE.PlaneGeometry(2.1,1.575),new THREE.MeshBasicMaterial({map:etex}),5,2.3,-1.0).castShadow=false;
+// móveis: caminha, estante, cogumelo gigante
+const BDX=-2.8,BDZ=2.8;B(new THREE.TorusGeometry(.7,.22,10,24),M(0xf06292),BDX,.22,BDZ).rotation.x=Math.PI/2;B(new THREE.CylinderGeometry(.7,.7,.18,24),M(0xffe0b2),BDX,.1,BDZ);B(new THREE.SphereGeometry(.22,10,8),M(0xfff3e0),BDX-.35,.3,BDZ-.1).scale.set(1.3,.6,1);
+const SX=-1.8,SZ=-5.3;for(const dx of[-1.15,1.15])B(new THREE.BoxGeometry(.1,2.7,.5),wood,SX+dx,1.35,SZ);B(new THREE.BoxGeometry(2.4,2.7,.05),M(0x6d4521),SX,1.35,SZ-.22);
+for(let r=0;r<4;r++){B(new THREE.BoxGeometry(2.4,.1,.5),wood,SX,.05+r*.85,SZ);if(r<3){let x=SX-1.05;while(x<SX+1){const w=rnd(.08,.16),h=rnd(.45,.7);B(new THREE.BoxGeometry(w,h,.34),M(pk([0xc62828,0x1565c0,0x2e7d32,0xf9a825,0x6a1b9a,0x00838f,0xef6c00])),x+w/2,.1+r*.85+h/2,SZ+.02);x+=w+.01}}}
+const MSX=2.2,MSZ=-3.0;B(new THREE.CylinderGeometry(.35,.5,1.8,10),M(0xf5ecd7),2.2,.9,-3.9);
+const cap=B(new THREE.SphereGeometry(2,24,12,0,Math.PI*2,0,Math.PI/2),M(0xd32f2f,{side:THREE.DoubleSide}),2.2,1.7,-3.9);cap.scale.set(1,.6,1);
+for(let i=0;i<9;i++){const e=rnd(.25,1.2),a=rnd(0,6.28);B(new THREE.SphereGeometry(.16,8,6),M(0xffffff),Math.sin(e)*Math.cos(a)*2.02,Math.cos(e)*2.02,Math.sin(e)*Math.sin(a)*2.02,cap)}
+// ===== Mimi =====
+const cat=new THREE.Group();cat.scale.setScalar(1.15);cat.position.set(0,0,3);S.add(cat);
+const cream=M(0xf3e3c3),dk=M(0x4a3426),blue=new THREE.MeshStandardMaterial({color:0x2aa9ff,emissive:0x1a7fd0,emissiveIntensity:.9});
+const torso=new THREE.Group();torso.position.set(0,.7,-.45);cat.add(torso);
+B(new THREE.SphereGeometry(.5,16,12),cream,0,0,.5,torso).scale.set(.7,.65,1.3);
+const head=new THREE.Group();head.position.set(0,.3,1.25);torso.add(head);B(new THREE.SphereGeometry(.32,16,12),cream,0,0,0,head);
+B(new THREE.SphereGeometry(.15,10,8),dk,0,-.08,.25,head);B(new THREE.SphereGeometry(.03,6,6),M(0xff9aa8),0,0,.38,head);
+const eyes=[],ears=[];for(const s of[-1,1]){const e=B(new THREE.ConeGeometry(.12,.3,4),dk,s*.2,.3,0,head);e.rotation.z=-s*.25;ears.push(e);eyes.push(B(new THREE.SphereGeometry(.075,10,8),blue,s*.13,.07,.26,head))}
+const legs=[];for(const[x,z,y]of[[-.17,.9,0],[.17,.9,0],[-.17,.1,0],[.17,.1,0]]){const g=new THREE.Group();g.position.set(x,-.1,z);torso.add(g);
+ B(new THREE.CylinderGeometry(.075,.06,.55,8),cream,0,-.28,0,g);B(new THREE.SphereGeometry(.09,8,8),dk,0,-.57,.03,g);legs.push(g)}
+const tailM=[],tailB=new THREE.Group();tailB.position.set(0,.1,-.1);torso.add(tailB);const segs=[];let par=tailB;
+for(let i=0;i<8;i++){const g=new THREE.Group();g.position.z=i?-.28:0;par.add(g);const m=B(new THREE.CylinderGeometry(.07-i*.005,.075-i*.005,.3,8),i>4?dk:cream,0,0,-.14,g);m.rotation.x=Math.PI/2;tailM.push(m);segs.push(g);par=g}
+// ===== extras 3D: acessórios, cerca, mesa, estação, brinquedos, sonho =====
+const ACC={};{const mk=(n,f)=>{const g=new THREE.Group();g.visible=false;head.add(g);f(g);ACC[n]=g};
+ mk('mago',g=>{B(new THREE.ConeGeometry(.22,.6,10),M(0x5e35b1),0,.62,-.02,g).rotation.x=-.15;B(new THREE.CylinderGeometry(.34,.34,.03,14),M(0x4527a0),0,.34,0,g);B(new THREE.SphereGeometry(.05,6,6),M(0xffeb3b),.06,.6,.16,g)});
+ mk('oculos',g=>{for(const s of[-1,1])B(new THREE.BoxGeometry(.15,.1,.04),M(0x111111),s*.13,.08,.3,g);B(new THREE.BoxGeometry(.1,.02,.03),M(0x111111),0,.1,.3,g)});
+ mk('boina',g=>{B(new THREE.SphereGeometry(.3,12,8),M(0xb71c1c),.03,.3,-.02,g).scale.set(1.05,.35,1);B(new THREE.SphereGeometry(.04,6,6),M(0xb71c1c),.03,.43,-.02,g)});
+ mk('coroa',g=>{B(new THREE.CylinderGeometry(.2,.17,.12,10),M(0xffc107),0,.36,0,g);for(let i=0;i<5;i++){const a=i/5*6.28;B(new THREE.ConeGeometry(.04,.12,5),M(0xffc107),Math.cos(a)*.18,.46,Math.sin(a)*.18,g)}})}
+const ORDER=['mago','oculos','boina','coroa'];
+const scarf=B(new THREE.TorusGeometry(.24,.07,8,16),M(0xd32f2f),0,-.2,-.12,head);scarf.rotation.x=Math.PI/2;scarf.visible=false;
+const bag=B(new THREE.BoxGeometry(.3,.25,.22),M(0xe67e22),0,.38,.45,torso);bag.visible=false;
+for(let i=0;i<5;i++)B(new THREE.BoxGeometry(.14,1.1,.14),wood,5.5+i,.55,5.6);for(const y of[.45,.85])B(new THREE.BoxGeometry(4.2,.08,.06),wood,7.5,y,5.6);
+const mug=B(new THREE.CylinderGeometry(.11,.1,.24,12),M(0x1e88e5),-6,1.4,-.7),vase=B(new THREE.CylinderGeometry(.09,.13,.3,10),M(0x8e24aa),-3.95,1.43,-.85);B(new THREE.SphereGeometry(.12,8,6),M(0xff80ab),0,.25,0,vase);
+const deskPos={mug:mug.position.clone(),vase:vase.position.clone()};
+const grid=new THREE.GridHelper(40,40,0xff00ff,0x00e5ff);grid.position.y=.03;grid.visible=false;S.add(grid);
+const NP=400,pp=new Float32Array(NP*3);for(let i=0;i<NP;i++)pp.set([rnd(-15,15),rnd(0,14),rnd(-10,12)],i*3);
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));const pm=new THREE.PointsMaterial({size:.2,color:0xffffff,transparent:true,opacity:.9}),pts=new THREE.Points(pg,pm);pts.frustumCulled=false;pts.visible=false;S.add(pts);
+const ldot=B(new THREE.SphereGeometry(.13,10,8),new THREE.MeshBasicMaterial({color:0xff1744}),0,.08,3);ldot.visible=false;ldot.castShadow=false;
+const yarnM=B(new THREE.SphereGeometry(.22,12,10),M(0xe53935),0,.22,3);yarnM.visible=false;
+const dc=document.createElement('canvas');dc.width=dc.height=128;const dctx=dc.getContext('2d'),dtex=new THREE.CanvasTexture(dc),dream=new THREE.Sprite(new THREE.SpriteMaterial({map:dtex,transparent:true,opacity:.9,depthTest:false}));dream.scale.set(1.8,1.8,1);dream.visible=false;S.add(dream);
+const BX=2,BZ=2.6;B(new THREE.CylinderGeometry(.4,.3,.18,16),M(0x1e88e5),BX,.09,BZ);
+const food=B(new THREE.SphereGeometry(.32,10,8),M(0xa0522d),BX,.2,BZ);food.scale.set(1,.5,1);food.visible=false;
+const pose={sit:0,sleep:0,paw:0,eat:0},tg={sit:0,sleep:0,paw:0,eat:0};let H=0,mv=null,wp=0,walking=false;const tws=[];
+const go=(x,z)=>new Promise(r=>{mv={x,z,r}}),tw=(d,f)=>new Promise(r=>tws.push({d,t:0,f,r}));
+const face=a=>{H=a};const ang=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+async function jump(x,y,z){const a=cat.position.clone();await tw(.7,p=>cat.position.set(a.x+(x-a.x)*p,a.y+(y-a.y)*p+Math.sin(p*Math.PI)*.8,a.z+(z-a.z)*p))}
+// ===== tela do computador =====
+const scr={mode:'idle',text:'',read:''};
+function wrap(c,t,x,y,w,lh,max){const ws=t.split(' ');let l='',n=0;for(const w2 of ws){if(c.measureText(l+w2).width>w){c.fillText(l,x,y+n*lh);l=w2+' ';if(++n>=max)return}else l+=w2+' '}c.fillText(l,x,y+n*lh)}
+function drawScr(t){const c=sx;c.fillStyle='#10202e';c.fillRect(0,0,512,320);c.fillStyle='#1e88e5';c.fillRect(0,0,512,40);c.fillStyle='#fff';c.font='bold 22px sans-serif';c.fillText('🐾 MimiSearch',14,28);
+ if(scr.mode==='idle'){c.font='bold 40px sans-serif';c.fillText('MimiSearch',130,160);c.font='20px sans-serif';c.fillStyle='#90caf9';c.fillText('miau'+'.'.repeat(1+Math.floor(t*2)%3),210,200)}
+ else if(scr.mode==='read'){c.fillStyle='#e3f2fd';c.font='19px sans-serif';wrap(c,scr.read,20,80,470,28,9)}
+ else{c.fillStyle='#fff';c.beginPath();c.roundRect?c.roundRect(20,70,472,50,25):c.rect(20,70,472,50);c.fill();c.fillStyle='#222';c.font='20px sans-serif';let s=scr.text;while(c.measureText(s).width>420)s=s.slice(1);c.fillText(s+(Math.floor(t*3)%2?'|':''),40,102);
+  if(scr.mode==='search'){for(let i=0;i<6;i++){c.fillStyle='#42a5f5';c.fillRect(30,150+i*24,80+(Math.sin(t*4+i)+1)*150,12)}}}
+ stex.needsUpdate=true}
+// ===== desenhos =====
+const R2=(a,b)=>a+Math.random()*(b-a),PICK=a=>a[Math.floor(Math.random()*a.length)];
+const PL=[['#ff9800','#e65100','#ffe0b2'],['#42a5f5','#0d47a1','#bbdefb'],['#ec407a','#880e4f','#f8bbd0'],['#66bb6a','#1b5e20','#c8e6c9'],['#ab47bc','#4a148c','#e1bee7'],['#ffca28','#ff6f00','#fff9c4'],['#26c6da','#006064','#b2ebf2'],['#ef5350','#b71c1c','#ffcdd2']];
+const BGS=[['#1a1b4b','#3a2d80'],['#0d3b66','#1b998b'],['#ff9a8b','#ffd6a5'],['#2b5876','#4e4376'],['#134e5e','#71b280'],['#355c7d','#c06c84']];
+const C=(x,y,r,color)=>({type:'circle',x,y,r,color}),EL=(x,y,rx,ry,rot,color)=>({type:'ellipse',x,y,rx,ry,rot,color}),RC=(x,y,w,h,color)=>({type:'rect',x,y,w,h,color}),TR=(a,b,c,color)=>({type:'triangle',pts:[a,b,c],color}),LN=(x1,y1,x2,y2,w,color)=>({type:'line',x1,y1,x2,y2,w,color});
+// receitas de formas para o modo Demo (cada chamada gera uma composição diferente)
+function demoShapes(kind){const[m,d,l]=PICK(PL),bg=PICK(BGS),f=PICK([-1,1]),s=R2(.85,1.2),X=256+R2(-40,40),Y=190+R2(-15,15),o=[],ns=Math.floor(R2(4,9));
+ for(let i=0;i<ns;i++)o.push(C(R2(10,500),R2(10,150),R2(1.5,4),'#fffde7'));
+ o.push(EL(R2(80,200),330,R2(190,260),R2(55,80),0,'#2e3b4e'),EL(R2(320,460),345,R2(200,280),R2(55,80),0,'#26324a'));
+ const K={
+ peixe(){o.push(TR([X+f*80*s,Y],[X+f*150*s,Y-60*s],[X+f*150*s,Y+60*s],d),EL(X,Y,95*s,55*s,R2(-.2,.2)*f,m),EL(X-f*5*s,Y+20*s,70*s,28*s,0,l),TR([X-10*s,Y-50*s],[X+30*s,Y-95*s],[X+50*s,Y-45*s],d),LN(X+f*20*s,Y-45*s,X+f*20*s,Y+45*s,8,d),LN(X+f*45*s,Y-40*s,X+f*45*s,Y+40*s,8,d),C(X-f*55*s,Y-12*s,13*s,'#ffffff'),C(X-f*58*s,Y-12*s,7*s,'#111111'),C(X-f*61*s,Y-15*s,2.5*s,'#ffffff'));
+  for(let i=0;i<3;i++)o.push(C(X-f*(90+i*14)*s,Y-50*s-i*35,R2(5,10),'#e1f5fe'));o.push(LN(60,384,70,300,7,'#2e7d32'),LN(450,384,440,310,7,'#2e7d32'))},
+ passaro(){o.push(LN(20,Y+85*s,492,Y+75*s,12,'#6d4c41'),TR([X-f*60*s,Y+5*s],[X-f*135*s,Y-30*s],[X-f*135*s,Y+25*s],d),EL(X,Y,70*s,52*s,0,m),EL(X+f*5*s,Y+18*s,48*s,28*s,0,l),C(X+f*58*s,Y-45*s,34*s,m),TR([X+f*88*s,Y-52*s],[X+f*125*s,Y-40*s],[X+f*88*s,Y-30*s],'#ffb300'),C(X+f*66*s,Y-52*s,7*s,'#111'),C(X+f*68*s,Y-54*s,2*s,'#fff'),EL(X-f*12*s,Y-2*s,46*s,22*s,-.5*f,d),LN(X-10*s,Y+52*s,X-10*s,Y+80*s,5,'#ff8f00'),LN(X+20*s,Y+52*s,X+20*s,Y+78*s,5,'#ff8f00'),EL(X+f*140*s,Y+105*s,28,11,.5,'#43a047'),EL(X-f*150*s,Y+95*s,26,10,-.5,'#2e7d32'),C(430,60,28,'#fff59d'))},
+ laser(){for(let i=0;i<5;i++)o.push(C(X,Y,(150-i*28)*s,['#4a0010','#7f0020','#b0002f','#e0103a','#ff4d6d'][i]));
+  for(let i=0;i<10;i++){const a=i/10*6.28;o.push(LN(X+Math.cos(a)*40*s,Y+Math.sin(a)*40*s,X+Math.cos(a)*(110+R2(0,40))*s,Y+Math.sin(a)*(110+R2(0,40))*s,R2(3,7),'#ffcdd2'))}
+  o.push(C(X,Y,26*s,'#ffffff'),C(X,Y,12*s,'#ff1744'),LN(0,384,X-40,Y+40,4,'#ff8a80'))},
+ caixa(){const w=190*s,h=140*s,x=X-w/2,y=Y-h/2+20,dx=60*s,dy=-50*s;o.push(RC(x,y,w,h,m),TR([x,y],[x+dx,y+dy],[x+w+dx,y+dy],l),TR([x,y],[x+w+dx,y+dy],[x+w,y],l),TR([x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],d),TR([x+w,y],[x+w+dx,y+h+dy],[x+w,y+h],d),RC(x+w/2-12,y,24,h,'#ffe082'),TR([x+w*.2,y+2],[x+w*.28,y-34*s],[x+w*.4,y+2],'#4a3426'),TR([x+w*.6,y+2],[x+w*.72,y-34*s],[x+w*.8,y+2],'#4a3426'),C(x+w*.32,y-4,9*s,'#2aa9ff'),C(x+w*.68,y-4,9*s,'#2aa9ff'),C(x+w*.32,y-4,4*s,'#111'),C(x+w*.68,y-4,4*s,'#111'),LN(x+w*.5-30,y+6,x+w*.5-80,y-4,3,'#fff'),LN(x+w*.5+30,y+6,x+w*.5+80,y-4,3,'#fff'))},
+ lua(){o.push(C(X,Y-20,120*s,'#fff9c4'),C(X,Y-20,100*s,'#ffe082'),C(X+55*s,Y-40*s,92*s,bg[0]),C(X-45*s,Y,12*s,'#ffd54f'),C(X-20*s,Y+40*s,8*s,'#ffd54f'),C(X-60*s,Y-50*s,6*s,'#ffd54f'),EL(110,100,60,18,0,'#ffffff40'),EL(400,70,70,20,0,'#ffffff40'),TR([40,384],[90,260],[140,384],'#1b2a41'),TR([100,384],[160,240],[220,384],'#16233a'),TR([380,384],[440,270],[500,384],'#1b2a41'),C(430,140,5,'#fff'),C(90,180,4,'#fff'))},
+ rato(){o.push(LN(X-f*90*s,Y+30*s,X-f*160*s,Y-20*s,9,'#f48fb1'),LN(X-f*160*s,Y-20*s,X-f*140*s,Y-90*s,9,'#f48fb1'),EL(X,Y+20*s,90*s,55*s,0,'#9e9e9e'),EL(X,Y+35*s,60*s,32*s,0,'#cfcfcf'),C(X+f*78*s,Y-5*s,40*s,'#9e9e9e'),C(X+f*60*s,Y-45*s,22*s,'#f8bbd0'),C(X+f*98*s,Y-40*s,22*s,'#f8bbd0'),C(X+f*92*s,Y-10*s,7*s,'#111'),C(X+f*94*s,Y-12*s,2.5*s,'#fff'),C(X+f*118*s,Y+4*s,8*s,'#ec407a'),LN(X+f*110*s,Y+8*s,X+f*150*s,Y-4*s,3,'#eee'),LN(X+f*110*s,Y+12*s,X+f*150*s,Y+20*s,3,'#eee'),TR([60,370],[130,370],[100,310],'#ffd54f'),C(98,345,7,'#f9a825'),C(112,358,5,'#f9a825'))},
+ borboleta(){const a=R2(-.3,.3);o.push(EL(X-70*s,Y-45*s,80*s,55*s,-.5+a,m),EL(X+70*s,Y-45*s,80*s,55*s,.5+a,m),EL(X-50*s,Y+50*s,55*s,42*s,.5+a,d),EL(X+50*s,Y+50*s,55*s,42*s,-.5+a,d),C(X-80*s,Y-50*s,14*s,l),C(X+80*s,Y-50*s,14*s,l),C(X-52*s,Y+52*s,10*s,l),C(X+52*s,Y+52*s,10*s,l),EL(X,Y,9*s,70*s,a,'#3e2723'),C(X,Y-72*s,11*s,'#3e2723'),LN(X,Y-80*s,X-30*s,Y-130*s,3,'#3e2723'),LN(X,Y-80*s,X+30*s,Y-130*s,3,'#3e2723'),LN(60,384,60,300,6,'#2e7d32'),C(60,296,18,'#ec407a'),LN(450,384,450,320,6,'#2e7d32'),C(450,316,16,'#ffca28'))},
+ flor(){o.push(C(90,70,40,'#fff59d'),LN(X,Y+10*s,X+R2(-20,20),384,12,'#2e7d32'),EL(X-50*s,Y+120*s,50*s,16*s,-.5,'#43a047'),EL(X+50*s,Y+160*s,50*s,16*s,.5,'#388e3c'));
+  for(let i=0;i<8;i++){const a=i/8*6.28;o.push(EL(X+Math.cos(a)*55*s,Y+Math.sin(a)*55*s,38*s,20*s,a,i%2?m:d))}
+  o.push(C(X,Y,32*s,'#ffd54f'),C(X-8*s,Y-8*s,10*s,'#fff176'),TR([20,384],[40,330],[60,384],'#2e7d32'),TR([440,384],[470,320],[500,384],'#2e7d32'))}};
+ (K[kind]||K.flor)();return{bg,shapes:o}}
+// validação do JSON vindo da IA
+const _hexOK=c=>/^#[0-9a-f]{3,8}$/i.test(String(c));
+function cleanArt(j){if(!j||!Array.isArray(j.shapes))return null;const n=v=>Number.isFinite(+v)?+v:0,col=c=>_hexOK(c)?c:PICK(['#f5f5f5','#ffb74d','#4fc3f7']),sh=[];
+ for(const s of j.shapes.slice(0,36)){if(!s||!s.type)continue;const c=col(s.color);
+  if(s.type==='circle')sh.push({type:'circle',x:n(s.x),y:n(s.y),r:Math.abs(n(s.r)),color:c});
+  else if(s.type==='ellipse')sh.push({type:'ellipse',x:n(s.x),y:n(s.y),rx:Math.abs(n(s.rx)),ry:Math.abs(n(s.ry)),rot:n(s.rot),color:c});
+  else if(s.type==='rect')sh.push({type:'rect',x:n(s.x),y:n(s.y),w:n(s.w),h:n(s.h),color:c});
+  else if(s.type==='triangle'&&Array.isArray(s.pts)&&s.pts.length>=3&&s.pts.slice(0,3).every(p=>Array.isArray(p)))sh.push({type:'triangle',pts:s.pts.slice(0,3).map(p=>[n(p[0]),n(p[1])]),color:c});
+  else if(s.type==='line')sh.push({type:'line',x1:n(s.x1),y1:n(s.y1),x2:n(s.x2),y2:n(s.y2),w:Math.max(1,n(s.w)||3),color:c})}
+ if(sh.length<6)return null;return{bg:Array.isArray(j.bg)&&j.bg.length>=2&&_hexOK(j.bg[0])&&_hexOK(j.bg[1])?j.bg.slice(0,2):PICK(BGS),shapes:sh}}
+const artPrompt=q=>`Você é uma ilustradora minimalista criativa. Desenhe em um canvas de 512x384 pixels uma ilustração vetorial do tema: "${q}". Responda SOMENTE com JSON no formato {"bg":["#hex","#hex"],"shapes":[...]} onde bg são 2 cores para o fundo em degradê e shapes é uma lista de 18 a 28 formas ordenadas do fundo para o primeiro plano. Tipos permitidos: {"type":"circle","x":0-512,"y":0-384,"r":raio,"color":"#hex"}, {"type":"ellipse","x":..,"y":..,"rx":..,"ry":..,"rot":radianos,"color":"#hex"}, {"type":"rect","x":..,"y":..,"w":..,"h":..,"color":"#hex"}, {"type":"triangle","pts":[[x1,y1],[x2,y2],[x3,y3]],"color":"#hex"}, {"type":"line","x1":..,"y1":..,"x2":..,"y2":..,"w":espessura,"color":"#hex"}. Construa o desenho em camadas: primeiro o cenário/fundo (céu, chão, horizonte), depois a silhueta principal do objeto, animal ou cena pesquisada, depois os detalhes (olhos, brilhos, sombras e traços), de modo que o resultado realmente se pareça com o tema. Use cores harmoniosas e coordenadas dentro do canvas.`;
+// pintura progressiva: formas desenhadas uma por uma (painting.p vai de 0 a 1)
+function shapeCenter(s){return s.type==='triangle'?[(s.pts[0][0]+s.pts[1][0]+s.pts[2][0])/3,(s.pts[0][1]+s.pts[1][1]+s.pts[2][1])/3]:s.type==='line'?[(s.x1+s.x2)/2,(s.y1+s.y2)/2]:s.type==='rect'?[s.x+s.w/2,s.y+s.h/2]:[s.x,s.y]}
+function drawShape(g,s,k){const[cx,cy]=shapeCenter(s);g.save();g.globalAlpha=k;g.translate(cx,cy);g.scale(.6+.4*k,.6+.4*k);g.translate(-cx,-cy);g.fillStyle=s.color;g.strokeStyle=s.color;g.lineCap='round';g.beginPath();
+ if(s.type==='circle')g.arc(s.x,s.y,s.r,0,7);else if(s.type==='ellipse')g.ellipse(s.x,s.y,s.rx,s.ry,s.rot||0,0,7);else if(s.type==='rect')g.rect(s.x,s.y,s.w,s.h);
+ else if(s.type==='triangle'){g.moveTo(s.pts[0][0],s.pts[0][1]);g.lineTo(s.pts[1][0],s.pts[1][1]);g.lineTo(s.pts[2][0],s.pts[2][1]);g.closePath()}
+ else{g.lineWidth=s.w;g.moveTo(s.x1,s.y1);g.lineTo(s.x1+(s.x2-s.x1)*k,s.y1+(s.y2-s.y1)*k)}
+ if(s.type==='line')g.stroke();else g.fill();g.restore()}
+function drawArt(g,art,p){const gr=g.createLinearGradient(0,0,0,384);gr.addColorStop(0,art.bg[0]);gr.addColorStop(1,art.bg[1]);g.globalAlpha=1;g.fillStyle='#fffdf5';g.fillRect(0,0,512,384);g.globalAlpha=Math.min(1,p*8);g.fillStyle=gr;g.fillRect(0,0,512,384);g.globalAlpha=1;
+ const n=art.shapes.length,t=p*n,i=Math.floor(t);for(let j=0;j<Math.min(i,n);j++)drawShape(g,art.shapes[j],1);if(i<n&&t-i>0)drawShape(g,art.shapes[i],t-i)}
+const painting={p:0,art:null};
+async function paint(art){painting.art=art;painting.p=0;blank();tg.paw=1;let bt=0;const n=art.shapes.length;
+ await tw(Math.min(16,Math.max(9,n*.5)),q=>{painting.p=q;drawArt(ex,art,q);const[cx,cy]=shapeCenter(art.shapes[Math.min(n-1,Math.floor(q*n))]);pawX=(cx/512-.5)*1.4;pawY=1-cy/384;if(performance.now()-bt>140){bt=performance.now();snd.brush()}etex.needsUpdate=true});
+ drawArt(ex,art,1);etex.needsUpdate=true;tg.paw=0;return ec.toDataURL('image/png')}
+let pawX=0,pawY=.5;
+// ===== loop de vida =====
+let last=null,busy=false,skip=false;
+async function countdown(sec){skip=false;let n=0;for(let s=sec;s>0&&!skip&&!huntReq&&!userQ.length&&!rainReq&&!bflyReq&&!evQ.length;s-=.25){$('#cd').textContent='⏳ Próxima ação em '+Math.ceil(s)+'s';if(!busy&&++n%24===0){go(rnd(-3,3),rnd(1,6))}await sl(250)}}
+async function explore(){setEmo(pk(['curioso','feliz']));say(pk(['Que cheirinho bom de floresta...','Vou dar uma volta pela clareira.','Será que tem borboleta por aqui?']));
+ for(let i=0;i<3;i++){if(i===1&&Math.random()<.6){await go(SX,SZ+1.4);face(Math.PI);say('Quantos livrinhos... será que tem um sobre peixes? 📚');await sl(2200);continue}await go(rnd(-3.5,3.5),rnd(0,6));await sl(900);if(Math.random()<.45)await findItem()}}
+async function research(){const topic=userQ.shift(),cur=(!topic&&Math.random()<.7)?inq.find(x=>x.status==='open'):null;setEmo('curioso');say(topic?'Vou pesquisar o que você pediu: '+topic:cur?'Hora de resolver aquele mistério que me intriga... 🧠':'Hora de pesquisar na internet!');await go(-5,2.2);face(Math.PI);await sl(400);setCine('desk');if(unl()>=2)wear('oculos');await jump(-5,.75,.8);cat.position.y=.75;face(Math.PI);tg.sit=1;scr.mode='type';scr.text='';
+ let live=cfg.mode==='real',q='',d;
+ if(live&&cur)q=cur.q;else if(live){try{const j=await aiJSON(`Você é Mimi, ${P_().desc}. Tema ${topic?'pedido pelo humano (OBRIGATÓRIO)':'sorteado'}: ${topic||pk(THEMES)}. Pesquisas anteriores (NÃO repita esses assuntos): ${hist.filter(h=>!h.disc).slice(-15).map(h=>h.q).join(' | ')||'nenhuma'}. Invente uma pergunta curiosa, específica e diferente para pesquisar na internet, em português. Responda JSON: {"pergunta":"..."}`);q=String((Array.isArray(j)?j[0]&&j[0].pergunta:j.pergunta||j.question)||'').trim();if(!q)throw new Error('a IA não devolveu a pergunta')}catch(e){toast(e.message+' — usando modo Demo');live=false}}
+ let demo=null;if(!live){demo=cur?demoQ(cur):demoFor(topic);q=demo[0]}
+ const artP=live?aiJSON(artPrompt(q)).catch(e=>({__err:e.message})):null;for(const ch of q){scr.text+=ch;snd.key();await sl(60)}await sl(500);scr.mode='search';say('Buscando...');setEmo('pensativo');
+ if(live){try{const web=await tavily(q);d=await aiJSON(`Você é Mimi, ${P_().desc}. Pesquisou: "${q}". Resultados da web:\n${web}\nResponda JSON: {"resumo":"o que aprendeu em 2-3 frases em português","pensamento":"comentário curto e fofo de gato","emocao":"um de: ${Object.keys(E).join(', ')}","desenho":"um de: ${DRAWS.join(', ')} (o que melhor combina)","perguntas":["1 ou 2 novas dúvidas curiosas, curtas e em primeira pessoa, que surgiram na cabeça da Mimi a partir deste assunto"],"conclusao":"frase curta (até 90 caracteres) com uma opinião ou crença própria da Mimi sobre o que aprendeu, começando com Concluí que"}`)}catch(e){toast(e.message+' — usando modo Demo');live=false;demo=cur?demoQ(cur):demoFor(topic);q=demo[0]}}
+ if(live){if(Array.isArray(d))d=d[0]||{};d.resumo=String(d.resumo||'Aprendi algo novo e curioso!');d.pensamento=String(d.pensamento||'Hmm, interessante... miau.');d.desenho=String(d.desenho||'')}if(!live)d={resumo:demo[1],pensamento:demo[2],emocao:demo[3],desenho:demo[4]};else await sl(1500);if(live){const aj=await artP;d.art=cleanArt(aj);if(!d.art){toast('Desenho da IA falhou'+(aj&&aj.__err?': '+aj.__err:'')+' — usando formas demo');d.art=demoShapes(d.desenho)}}else d.art=demoShapes(d.desenho);
+ await sl(live?0:2500);d.q=q;d.live=live;d.user=!!topic;d.inner=!!cur;if(!live)d.pensamento=persona(d.pensamento,true);d.emocao=E[d.emocao]?d.emocao:'curioso';d.time=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ d.id=Date.now();d.ts=d.id;d.tema=themeOf(d);if(cur&&cur.from)d.parent=cur.from;else autoLink(d);pushConcl((live&&String(d.conclusao||'').trim())||demoConc(demo,q),q);if(cur){cur.status='done';cur.answer=d.resumo;cur.thought=d.pensamento;cur.tDone=nowS()}addInternal(live?(Array.isArray(d.perguntas)?d.perguntas:[]):demoFollow(demo),d.id);saveInq();renderInq();
+const un0=unl();diary(d);last=d;scr.mode='read';scr.read=d.resumo;setEmo(d.emocao);if(cur){say('Miau! Mistério resolvido! 🎉');await sl(2500)}say(d.pensamento);await sl(cur?3000:5500);if(unl()>un0)evQ.push(async()=>{wear();setEmo('feliz');say(ACCMSG[ORDER[unl()-1]]);await sl(2500)});if(nRes()%3===0)evQ.push(discover);
+ scr.mode='idle';tg.sit=0;setCine(null);wear();await jump(-5,0,2.2);unlockWorld(d.q+' '+d.resumo,true);updFocus();if(emo==='desconfiado'||Math.random()<.25)await knock();}
+async function paintAct(){const d=last||{desenho:pk(DRAWS),pensamento:'Vou pintar o que sinto.'};setEmo('empolgado');say('Vou pintar o que aprendi!');await go(5,.7);face(Math.PI);setCine('easel');if(unl()>=3)wear('boina');await sl(500);tg.sit=.6;
+ const url=await paint(d.art||demoShapes(d.desenho||pk(DRAWS)));const th=mkThumb();if(last){last.thumb=th;const img=last.el&&last.el.querySelector('img');if(img){img.src=th;img.hidden=false}save()}saveEasel();buildGallery();
+ say('Uma obra-prima!');setEmo('feliz');await sl(1500);setCine('gallery');say('Mais um quadro na exposição! 🖼️');await sl(3500);setCine(null);wear();tg.sit=0;last=null}
+async function rest(){setEmo('sonolento');say('Zzz... hora da soneca na caminha...');await go(BDX+.8,BDZ+.8);face(-2.2);await sl(300);const a=cat.position.clone();await tw(.4,p=>cat.position.set(a.x+(BDX-a.x)*p,.2*p+Math.sin(p*Math.PI)*.3,a.z+(BDZ-a.z)*p));tg.sleep=1;dreamT=dreamFor();await sl(9000*P_().rk);tg.sleep=0;await sl(400);const b=cat.position.clone();await tw(.4,p=>cat.position.set(b.x+(BDX+.8-b.x)*p,b.y*(1-p),b.z+(BDZ+.8-b.z)*p));setEmo('feliz');say('Que soneca boa!');await sl(1200)}
+async function eat(){setEmo('empolgado');say('Estou com fome! Vou até a tigela.');await go(BX,BZ-1);face(0);await sl(300);
+ if(foodLeft<=0){setEmo('desconfiado');say('Miau! Cadê minha comida? Aperte 🍖 Alimentar!');for(let i=0;i<40&&foodLeft<=0;i++)await sl(500);
+  if(foodLeft<=0){say('Sem comida... vou fazer outra coisa.');noBeg=Date.now()+45000;return false}}
+ tg.eat=1;setEmo('feliz');say('Nham nham nham!');const h0=hunger;
+ await tw(5,p=>{hunger=h0*(1-p);const s=Math.max(.02,1-p*.95);food.scale.set(s,s*foodK,s)});
+ tg.eat=0;food.visible=false;foodLeft=0;hunger=0;hungry=false;say('Barriguinha cheia! Prrrr...');await sl(1500);return true}
+function feed(){if(foodLeft>.5){say('A tigela ainda tem comida!');return}foodLeft=1;const sal=arguments[0]===1;foodK=sal?.35:Math.random()<.5?.5:.2;food.material.color.setHex(sal?0xfa8072:foodK>.3?0xa0522d:0xfffdf5);food.visible=true;food.scale.set(1,foodK,1);setEmo('feliz');say(sal?'SALMÃO!!! Miau miau miau! 🐟':foodK>.3?'Ração na tigela! Miau!':'Leitinho na tigela! Miau!');if(!busy&&hunger>=35)skip=true}
+$('#feed').onclick=feed;
+// ===== passarinhos =====
+const birds=[];let huntReq=false,hunting=false;const BCOL=[0x42a5f5,0xef5350,0xffca28,0x66bb6a,0xab47bc,0xff7043];
+function mkBird(){const g=new THREE.Group(),c=M(pk(BCOL));B(new THREE.SphereGeometry(.12,10,8),c,0,0,0,g).scale.set(1,.8,1.4);B(new THREE.SphereGeometry(.07,8,8),c,0,.09,.16,g);
+ B(new THREE.ConeGeometry(.03,.07,6),M(0xffa000),0,.09,.25,g).rotation.x=Math.PI/2;B(new THREE.BoxGeometry(.08,.01,.14),c,0,.01,-.2,g);
+ const w=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.1,.04,0);g.add(p);B(new THREE.BoxGeometry(.22,.015,.12),c,s*.11,0,0,p);return p});g.scale.setScalar(1.5);S.add(g);return{g,w}}
+function spawnBirds(){if(birds.length){say('Os passarinhos ainda estão aqui!');return}
+ const n=hunger>50?Math.floor((hunger-50)/6)+1:0,tot=Math.min(12,Math.max(4,n+2));
+ for(let i=0;i<tot;i++){const a=i/tot*6.28,tx=.5+Math.cos(a)*rnd(1.2,2.8),tz=4.8+Math.sin(a)*rnd(.6,1.6),m=mkBird();
+  birds.push({...m,st:'in',t:-i*.12,dur:rnd(2.2,3.4),sx:tx+rnd(-18,18),sy:rnd(14,20),sz:tz-rnd(15,25),tx,tz,ph:rnd(0,6),stay:rnd(9,14),pt:0});m.g.position.set(0,-50,0)}
+ if(hunger>50){huntReq=true;setEmo('empolgado');say('Passarinhos!! 🐦 Que fome...');if(!busy)skip=true}else{setEmo('curioso');say('Passarinhos! Mas estou sem fome... 😸')}}
+$('#birds').onclick=spawnBirds;
+const flap=(b,on)=>{const a=on?Math.sin(T*30+b.ph)*.9:-.3;b.w[0].rotation.z=-a;b.w[1].rotation.z=a};
+function leave(b){b.st='out';const a=rnd(0,6.28);b.v=new THREE.Vector3(Math.cos(a)*3,4,Math.sin(a)*3)}
+function updBirds(dt){const hold=huntReq||hunting;for(let i=birds.length-1;i>=0;i--){const b=birds[i],g=b.g;
+ if(b.st==='in'){b.t+=dt/b.dur;if(b.t<0)continue;const p=Math.min(1,b.t),q=1-(1-p)*(1-p);g.rotation.y=Math.atan2(b.tx-b.sx,b.tz-b.sz);g.position.set(b.sx+(b.tx-b.sx)*q,b.sy+(.18-b.sy)*q,b.sz+(b.tz-b.sz)*q);flap(b,1);if(p>=1){b.st='perch';b.pt=0}}
+ else if(b.st==='perch'){b.pt+=dt;g.position.y=.18+Math.max(0,Math.sin(T*5+b.ph))*.03;g.rotation.y+=Math.sin(T*.8+b.ph)*.01;flap(b,0);if(b.pt>b.stay&&!(hold&&b.pt<60))leave(b)}
+ else if(b.st==='out'){g.position.addScaledVector(b.v,dt);b.v.y+=dt*.8;g.rotation.y=Math.atan2(b.v.x,b.v.z);flap(b,1);if(g.position.y>30){S.remove(g);birds.splice(i,1)}}
+ else{S.remove(g);birds.splice(i,1)}}}
+async function hunt(){huntReq=false;hunting=true;const pr=()=>birds.filter(b=>b.st==='perch');
+ if(!pr().length){hunting=false;setEmo('pensativo');say('Os passarinhos já foram embora...');await sl(1500);return}
+ const n=hunger>50?Math.min(pr().length,Math.floor((hunger-50)/6)+1):0;
+ if(n<1){hunting=false;setEmo('feliz');say('Estou sem fome, deixo eles em paz.');return}
+ setEmo('empolgado');say(`Caçar ${n} passarinho${n>1?'s':''}!`);tg.eat=.5;
+ for(let i=0;i<n;i++){const l=pr();if(!l.length)break;const c=cat.position;l.sort((a,b)=>Math.hypot(a.g.position.x-c.x,a.g.position.z-c.z)-Math.hypot(b.g.position.x-c.x,b.g.position.z-c.z));
+  const b=l[0],bx=b.g.position.x,bz=b.g.position.z,d=Math.hypot(bx-c.x,bz-c.z)||1;await go(bx-(bx-c.x)/d,bz-(bz-c.z)/d);
+  const a=cat.position.clone();face(Math.atan2(bx-a.x,bz-a.z));await sl(250);
+  await tw(.4,p=>cat.position.set(a.x+(bx-a.x)*p,Math.sin(p*Math.PI)*.7,a.z+(bz-a.z)*p));
+  b.st='eaten';tg.eat=1;say('Nham! 🐦');hunger=Math.max(0,hunger-6);await sl(900);tg.eat=.5}
+ tg.eat=0;hunting=false;pr().forEach(leave);setEmo('feliz');say('Que banquete! Prrr...');await sl(1200)}
+setInterval(()=>{hunger=Math.min(100,hunger+.6);if(hunger>=70&&!hungry){hungry=true;setEmo('desconfiado');say('Minha barriguinha está roncando... 🍖')}if(hunger<40)hungry=false;if(hungry&&!busy&&!skip&&Date.now()>noBeg)skip=true},1000);
+// ===== carinho, corações e chat =====
+let purr=0,hAcc=0,pets=0;const hearts=[],userQ=[],_hp=new THREE.Vector3();
+const hs=new THREE.Shape();hs.moveTo(0,0);hs.bezierCurveTo(0,.3,-.5,.3,-.5,0);hs.bezierCurveTo(-.5,-.3,0,-.5,0,-.8);hs.bezierCurveTo(0,-.5,.5,-.3,.5,0);hs.bezierCurveTo(.5,.3,0,.3,0,0);
+const hg=new THREE.ExtrudeGeometry(hs,{depth:.15,bevelEnabled:false});hg.center();
+function spawnHeart(){head.getWorldPosition(_hp);const m=new THREE.Mesh(hg,new THREE.MeshBasicMaterial({color:pk([0xff4d79,0xff80ab,0xff1744,0xf48fb1]),transparent:true}));m.position.set(_hp.x+rnd(-.3,.3),_hp.y+.5,_hp.z+rnd(-.3,.3));m.scale.setScalar(rnd(.15,.3));S.add(m);hearts.push({m,life:2.2,vx:rnd(-.15,.15)})}
+function pet(){purr=3.5;pets++;snd.purr(3.5,true);setEmo('feliz');lv.feliz=Math.min(100,lv.feliz+15);say(pk(['Prrrrrr... 💕','Hmm, bem atrás da orelha... prrr','Mais um pouquinho... prrrrr','Você é meu humano favorito! 💕']));for(let i=0;i<4;i++)spawnHeart()}
+function updFx(dt){purr=Math.max(0,purr-dt);const shut=purr>0||pose.sleep>.6;eyes.forEach(e=>e.scale.y+=((shut?.12:1)-e.scale.y)*Math.min(1,dt*12));
+ torso.scale.y=1+(purr>0?Math.sin(T*55)*.02:0);head.rotation.z=purr>0?Math.sin(T*3)*.12:0;
+ hAcc+=dt;if(purr>0&&hAcc>.18){hAcc=0;spawnHeart()}
+ for(let i=hearts.length-1;i>=0;i--){const h=hearts[i];h.life-=dt;h.m.position.y+=dt*.9;h.m.position.x+=h.vx*dt;h.m.quaternion.copy(cam.quaternion);h.m.material.opacity=Math.min(1,h.life/.8);if(h.life<=0){S.remove(h.m);h.m.material.dispose();hearts.splice(i,1)}}}
+function guessDraw(t){t=t.toLowerCase();for(const[r,d]of[[/peix|mar\b|oceano|baleia|tubar|água|agua/,'peixe'],[/pássar|passar|\bave|coruja|pomb/,'passaro'],[/laser|luz|ponto/,'laser'],[/caixa|embal/,'caixa'],[/lua|espa|estrela|planeta|buraco|galax|\bsol\b|cosmo|astronaut/,'lua'],[/rato|queijo|roedor/,'rato'],[/borbolet|inseto|abelha|lagarta/,'borboleta'],[/flor|planta|jardim|cogumel|árvore|arvore/,'flor']])if(r.test(t))return d;return pk(DRAWS)}
+function demoFor(t){if(!t)return demoPick();return[t.endsWith('?')?t:'O que descobrir sobre: '+t+'?','Modo Demo: não consigo buscar de verdade, mas anotei "'+t+'" no diário! Ative a IA Real nas configurações (⚙️) para eu pesquisar ao vivo.','Quero muito saber mais sobre isso... miau!','pensativo',guessDraw(t)]}
+function sendTopic(){const el=$('#ci');let t=el.value.trim();if(!t)return;el.value='';t=t.replace(/^mimi[,:!\s]*/i,'').replace(/^(por favor[,\s]*)?(pesquisa(r)?|procura(r)?|busca(r)?)\s+(sobre|por|a respeito de)?\s*/i,'').trim()||t;
+ if(userQ.length>=5){say('Minha lista está cheia! Um de cada vez 😿');return}
+ userQ.push(t);setEmo('empolgado');say('Anotado! Vou pesquisar: '+t+' 🐾');if(!busy)skip=true}
+$('#cs').onclick=sendTopic;$('#ci').onkeydown=e=>{if(e.key==='Enter')sendTopic()};
+// ===== clima: chuva e borboletas =====
+const GRAY=new THREE.Color(0x6f7f8c),_bv=new THREE.Vector3();let raining=false,rainI=0,rainReq=false,bflyReq=false,wxT=rnd(35,60),bflyT=0,spd=2.2,foodK=.5;
+const RN=500,rp=new Float32Array(RN*6),rg=new THREE.BufferGeometry();for(let i=0;i<RN;i++){const x=rnd(-15,15),y=rnd(0,14),z=rnd(-10,12);rp.set([x,y,z,x,y-.5,z],i*6)}
+rg.setAttribute('position',new THREE.BufferAttribute(rp,3));const rm=new THREE.LineBasicMaterial({color:0xaed6f1,transparent:true,opacity:0}),rainM=new THREE.LineSegments(rg,rm);rainM.frustumCulled=false;rainM.visible=false;S.add(rainM);
+function updWx(dt){rainI+=((raining?1:0)-rainI)*Math.min(1,dt*.8);rainM.visible=rainI>.02;rm.opacity=.6*rainI;
+ if(rainM.visible){const a=rg.attributes.position.array;for(let i=0;i<RN;i++){const j=i*6;a[j+1]-=16*dt;a[j+4]-=16*dt;if(a[j+4]<0){const y=14+rnd(0,2);a[j+1]=y;a[j+4]=y-.5}}rg.attributes.position.needsUpdate=true}}
+const bflies=[];
+function mkBfly(){const g=new THREE.Group(),c=M(pk([0xffa726,0xec407a,0x42a5f5,0xab47bc,0xffee58]),{side:THREE.DoubleSide});B(new THREE.CylinderGeometry(.015,.015,.14,5),M(0x3e2723),0,0,0,g).rotation.x=Math.PI/2;
+ const w=[-1,1].map(s=>{const p=new THREE.Group();g.add(p);B(new THREE.PlaneGeometry(.2,.16),c,s*.1,0,0,p).rotation.x=-Math.PI/2;return p});g.scale.setScalar(1.6);S.add(g);return{g,w}}
+function startBflies(){const n=Math.floor(rnd(4,7));for(let i=0;i<n;i++){const m=mkBfly(),sp=rnd(1,1.6);m.g.position.set(rnd(-9,9),rnd(1,3),rnd(-4,8));bflies.push({...m,t:new THREE.Vector3(rnd(-6,6),rnd(.8,3),rnd(-2,6)),ph:rnd(0,6),sp,base:sp,out:false})}bflyT=rnd(28,40);bflyReq=true;say('Olha, borboletas! 🦋')}
+function updBf(dt){for(let i=bflies.length-1;i>=0;i--){const b=bflies[i],g=b.g,d=_bv.copy(b.t).sub(g.position),l=d.length();
+ if(!b.out&&l<.4)b.t.set(rnd(-6,6),rnd(.8,3),rnd(-2,6));b.sp+=(b.base-b.sp)*dt;
+ if(l>.01)g.position.addScaledVector(d,b.sp*dt*(b.out?3:1)/l);g.position.y+=Math.sin(T*4+b.ph)*.4*dt;g.rotation.y=Math.atan2(d.x,d.z);
+ const a=Math.sin(T*22+b.ph)*.9;b.w[0].rotation.z=-a;b.w[1].rotation.z=a;if(b.out&&g.position.y>20){S.remove(g);bflies.splice(i,1)}}}
+function wxEvent(){if(raining){raining=false;rainReq=false;wxT=rnd(70,130);return}
+ if(bflies.length){wxT=15;return}
+ if(Math.random()<.5){raining=true;rainReq=true;wxT=rnd(25,40);say('Começou a chover... 🌧️')}else{startBflies();wxT=rnd(70,130)}}
+setInterval(()=>{wxT-=1;if(wxT<=0)wxEvent();
+ if(bflies.length&&!bflies[0].out){bflyT-=1;if(bflyT<=0){bflies.forEach(b=>{b.out=true;b.t.set(b.g.position.x+rnd(-8,8),30,b.g.position.z+rnd(-8,8))});bflyReq=false}}
+ $('#wx').textContent=raining?'🌧️':bflies.length?'🦋':'☀️'},1000);
+$('#wxb').onclick=()=>{if(bflies.length&&!bflies[0].out){say('As borboletas já estão aqui!');return}wxEvent()};
+async function shelterAct(){rainReq=false;setEmo('desconfiado');say('Chuva! Hora de me abrigar no cogumelo! 🍄');spd=4.6;await go(MSX,MSZ);spd=2.2;face(0);tg.sit=.7;
+ for(let i=0;i<120&&raining;i++)await sl(500);tg.sit=0;setEmo('feliz');say(raining?'Ainda chovendo... mas já cansei de esperar.':'Parou de chover! 😸');await sl(800)}
+async function chase(){bflyReq=false;setEmo('empolgado');say('Borboletas! Eu vou pegar uma! 🦋');spd=3.6;
+ for(let i=0;i<8&&bflies.length&&!raining;i++){const l=bflies.filter(b=>!b.out);if(!l.length)break;const c=cat.position;l.sort((a,b)=>a.g.position.distanceTo(c)-b.g.position.distanceTo(c));const b=l[0];
+  await go(b.g.position.x,b.g.position.z);const a=cat.position.clone(),tx=b.g.position.x,tz=b.g.position.z;face(Math.atan2(tx-a.x,tz-a.z));
+  await tw(.55,q=>cat.position.set(a.x+(tx-a.x)*q*.6,Math.sin(q*Math.PI)*1.1,a.z+(tz-a.z)*q*.6));
+  b.t.set(rnd(-6,6),rnd(1.5,3),rnd(-3,6));b.sp=2.6;say(pk(['Quase!','Voltaaa!','Eu vi! Eu vi!','Pulinho!']));await sl(500)}
+ spd=2.2;setEmo('pensativo');say('Elas são rápidas demais... 😼');await sl(1200)}
+// ===== galeria no varal =====
+const gal=new THREE.Group();S.add(gal);const GZ=-7.6,GY=3.7;
+for(const x of[-9.8,9.8]){B(new THREE.CylinderGeometry(.18,.25,4.2,8),M(0x6b4a2b),x,2.1,GZ);B(new THREE.SphereGeometry(.5,8,6),M(0x2e7d32),x,4.4,GZ)}
+const ropeY=u=>GY-.55*(1-(2*u-1)**2);B(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length:21},(_,i)=>new THREE.Vector3(-9.8+19.6*i/20,ropeY(i/20),GZ))),40,.03,5),M(0x5d4037),0,0,0);
+function buildGallery(){while(gal.children.length){const c=gal.children.pop();c.traverse(o=>{if(o.material){o.material.map&&o.material.map.dispose();o.material.dispose()}})}
+ hist.filter(h=>h.thumb).slice(-8).forEach((h,i)=>{const u=(i+.5)/8,g=new THREE.Group();g.position.set(-9.8+19.6*u,ropeY(u)-.7,GZ);g.rotation.z=Math.sin(i*7)*.07;
+  const fr=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.2,.05),M(0x8d5a2b));fr.position.z=-.03;g.add(fr);
+  new THREE.TextureLoader().load(h.thumb,t=>{g.add(new THREE.Mesh(new THREE.PlaneGeometry(1.3,.975),new THREE.MeshBasicMaterial({map:t})))});
+  for(const dx of[-.45,.45]){const p=new THREE.Mesh(new THREE.BoxGeometry(.08,.2,.08),M(0xffd54f));p.position.set(dx,.62,0);g.add(p)}gal.add(g)})}
+// ===== caos felino, mochila, descobertas, jornal, TikTok, brinquedos, estações =====
+const evQ=[],_lz=new THREE.Vector3(),_f=new THREE.Vector3();let zm=false,wig=false,turnK=8,speakT=0,ttOn=false,laserOn=false,lz=new THREE.Vector3(0,0,3),dreamT=0,seas='verao',dA=0,fxE=0,fxP=0;
+const nRes=()=>hist.filter(h=>!h.disc).length,unl=()=>Math.min(4,Math.floor(nRes()/3)),nowS=()=>new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const ACCMSG={mago:'Ganhei um chapéu de mago! ✨',oculos:'Óculos escuros de detetive! Sou a Mimi Holmes 🕶',boina:'Uma boina de pintora francesa! Magnifique! 🎨',coroa:'Uma coroa! Agora sou a rainha da floresta 👑'};
+function wear(n){const w=n||(unl()>0?ORDER[unl()-1]:null);for(const k in ACC)ACC[k].visible=k===w&&!hfocus;for(const k in FOC)FOC[k].visible=k===hfocus}
+function capt(t){if(!ttOn)return;const c=$('#capt');c.textContent=t.replace(/\*/g,'');c.style.opacity=1;clearTimeout(capt.h);capt.h=setTimeout(()=>c.style.opacity=0,4200)}
+function popDisc(t){const d=$('#disc');d.innerHTML='<b>⭐ Grande Descoberta do Dia</b><br>'+esc(t);d.style.display='block';clearTimeout(popDisc.h);popDisc.h=setTimeout(()=>d.style.display='none',12000)}
+// zoomies
+async function zoomies(){setEmo('empolgado');say('ZOOOOOOMIES!!! 💨');zm=true;spd=7.5;turnK=2.5;const t0=performance.now();let a=Math.atan2((cat.position.z-3.2)/3.2,cat.position.x/5.5);
+ while(performance.now()-t0<15000&&!raining){a+=.18;go(Math.cos(a+.6)*5.5,3.2+Math.sin(a+.6)*3.2);await sl(110)}
+ zm=false;spd=2.2;turnK=8;await go(0,4);setEmo('sonolento');say('Uf... cansei. Foi bom.');tg.sit=.5;await sl(1800);tg.sit=0}
+// derrubar coisas
+async function knock(){const o=pk([{m:mug,k:'mug'},{m:vase,k:'vase'}]),dp=deskPos[o.k];setEmo('desconfiado');say('Hmm... isso está muito perto da beirada...');
+ await go(dp.x+.3,.7);face(Math.PI);await sl(300);await jump(dp.x+.3,1.28,-.35);face(Math.atan2(dp.x-cat.position.x,dp.z-cat.position.z));await sl(500);
+ tg.paw=1;pawY=.4;await tw(.7,p=>{pawX=Math.sin(p*10)*.6});tg.paw=0;
+ const x0=dp.x,y0=dp.y,z0=dp.z,x1=x0+rnd(-.2,.4),z1=.9+rnd(0,.4);
+ await tw(.7,p=>{o.m.position.set(x0+(x1-x0)*p,Math.max(.13,y0*(1-p*p)),z0+(z1-z0)*p);o.m.rotation.z=p*2.2;o.m.rotation.x=p*1.5});
+ await sl(300);setEmo('empolgado');await jump(x1-.3,0,z1+1.1);face(Math.atan2(x1-cat.position.x,z1-cat.position.z));await sl(900);setEmo('pensativo');
+ say(pk(['A gravidade continua funcionando. Testei por ciência.','Experimento concluído: objetos caem. Anotado.','Não fui eu. Foi a gravidade. Eu só ajudei.']));await sl(3500);
+ o.m.position.copy(dp);o.m.rotation.set(0,0,0)}
+// visitantes
+function mkCritter(k){const g=new THREE.Group();S.add(g);
+ if(k==='sapo'){B(new THREE.SphereGeometry(.22,10,8),M(0x43a047),0,.2,0,g).scale.set(1.2,.8,1);for(const s of[-1,1])B(new THREE.SphereGeometry(.06,6,6),M(0xffffff),s*.1,.38,.14,g)}
+ else{B(new THREE.SphereGeometry(.2,10,8),M(0xa1662f),0,.3,0,g).scale.set(.8,1,1.2);B(new THREE.SphereGeometry(.12,8,6),M(0xa1662f),0,.52,.16,g);B(new THREE.SphereGeometry(.22,8,8),M(0xc77f3b),0,.5,-.3,g).scale.set(.7,1.4,.7);for(const s of[-1,1])B(new THREE.ConeGeometry(.04,.1,4),M(0x6d4c41),s*.07,.66,.14,g)}return g}
+async function visit(){const k=pk(['sapo','esquilo','passaro']);let g,x,z,y=0,bird=null;
+ if(k==='sapo'){g=mkCritter(k);x=4.5;z=6.5}else if(k==='esquilo'){g=mkCritter(k);x=-7;z=5}else{bird=mkBird();g=bird.g;x=7.5;z=5.6;y=1.15}
+ g.position.set(x,y,z);setEmo('empolgado');say('Psiu... tem '+{sapo:'um sapo',esquilo:'um esquilo',passaro:'um passarinho na cerca'}[k]+' ali! 👀');
+ await go(x*.85,z-2.8);face(Math.atan2(x-cat.position.x,z-cat.position.z));tg.eat=.8;await sl(1400);
+ wig=true;say('Alvo travado... 🎯');await sl(1500);wig=false;
+ const a=cat.position.clone();face(Math.atan2(x-a.x,z-a.z));tg.eat=0;
+ await tw(.45,p=>cat.position.set(a.x+(x-a.x)*p*.85,Math.sin(p*Math.PI)*.9,a.z+(z-a.z)*p*.85));
+ if(bird)await tw(1.4,p=>{g.position.set(x+p*3,y+p*9,z-p*3);const w=Math.sin(p*60)*.9;bird.w[0].rotation.z=-w;bird.w[1].rotation.z=w});
+ else{g.rotation.y=Math.atan2(-1,-.6);await tw(1.5,p=>g.position.set(x-p*(k==='sapo'?4:5),Math.abs(Math.sin(p*(k==='sapo'?10:16)))*.35,z-p*3))}
+ S.remove(g);setEmo('pensativo');say(pk(['Eu deixei ele fugir. Foi estratégia.','Quase! Da próxima eu pego.','Ele nem era tão gostoso mesmo...']));await sl(1500)}
+// mochila
+let pack=[];try{pack=JSON.parse(localStorage.getItem('mimi_pack')||'[]')}catch(e){}
+const ITEMS=[{n:'uma pena brilhante',e:'🪶',mk:()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0x4dd0e1}));m.scale.set(.3,.1,1.5);return m}},
+{n:'uma pedrinha em formato de peixe',e:'🪨',mk:()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),M(0x90a4ae));m.scale.set(1.6,.6,1);return m}},
+{n:'uma folha dourada',e:'🍂',mk:()=>{const m=new THREE.Mesh(new THREE.CircleGeometry(.14,8),new THREE.MeshBasicMaterial({color:0xffc107,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;return m}},
+{n:'uma conchinha rosa',e:'🐚',mk:()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),M(0xf8bbd0));m.scale.set(1.2,.7,1);return m}}];
+function bagUpd(){bag.visible=pack.length>0;$('#bagb').textContent='🎒 '+pack.length;$('#bagl').innerHTML=pack.length?pack.map(p=>`<div>${p.e} ${esc(p.n)}</div>`).join(''):'<i>Vazia por enquanto…</i>'}
+function savePack(){try{persist('mimi_pack',JSON.stringify(pack.slice(-30)))}catch(e){}}
+async function findItem(){const it=pk(ITEMS),m=it.mk(),a=cat.rotation.y;m.position.set(cat.position.x+Math.sin(a),.12,cat.position.z+Math.cos(a));S.add(m);
+ setEmo('curioso');say('Opa! O que é isso no chão? ✨');tg.eat=.8;await sl(1400);tg.eat=0;S.remove(m);pack.push({n:it.n,e:it.e});savePack();bagUpd();
+ say('Achei '+it.n+'! Guardei na mochila e vou pesquisar!');userQ.push('O que significa '+it.n+' encontrada na floresta');await sl(1500)}
+$('#bagb').onclick=()=>{const l=$('#bagl');l.style.display=l.style.display==='block'?'none':'block'};
+// grande descoberta
+async function discover(){const es=hist.filter(h=>!h.disc).slice(-3);if(es.length<3)return;setEmo('empolgado');say('ESPERA... eu juntei os pontos!!! 🧠');
+ let teoria,live=false;
+ if(cfg.mode==='real'){try{const j=await aiJSON(`Você é Mimi, ${P_().desc}. Você pesquisou: 1) ${es[0].q} (${es[0].resumo}) 2) ${es[1].q} (${es[1].resumo}) 3) ${es[2].q} (${es[2].resumo}). Conecte os três assuntos em UMA teoria da conspiração felina maluca e engraçada, em 1 ou 2 frases, em português. Responda JSON: {"teoria":"..."}`);teoria=j.teoria;live=true}catch(e){toast(e.message+' — teoria no modo Demo')}}
+ if(!teoria){const s=x=>x.replace(/\?$/,'').slice(0,48);teoria=`Se "${s(es[0].q)}" e "${s(es[1].q)}" são verdade, então "${s(es[2].q)}" só pode ser parte do plano secreto dos gatos para dominar o mundo. 😼`}
+ const e={q:'⭐ Grande Descoberta do Dia',resumo:teoria,pensamento:persona('Eu sabia! Ninguém acredita em mim...',true),emocao:'empolgado',desenho:'lua',live,time:nowS(),disc:true};
+ diary(e);popDisc(teoria);say(e.pensamento);await sl(4000)}
+// jornal
+const imgL=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+async function paper(){const W=800,HH=1100,c=document.createElement('canvas');c.width=W;c.height=HH;const g=c.getContext('2d'),ink='#2b2118';
+ g.fillStyle='#efe3c2';g.fillRect(0,0,W,HH);g.strokeStyle=ink;g.lineWidth=6;g.strokeRect(18,18,W-36,HH-36);g.lineWidth=2;g.strokeRect(30,30,W-60,HH-60);
+ g.fillStyle=ink;g.textAlign='center';g.font='bold 74px Georgia,serif';g.fillText('O MIAU DIÁRIO',W/2,125);g.font='italic 18px Georgia,serif';
+ g.fillText('EDIÇÃO EXTRA · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()+' · PREÇO: 1 PETISCO',W/2,158);g.fillRect(44,172,W-88,3);g.textAlign='left';
+ const es=hist.slice(-8).reverse(),top=es.find(h=>h.disc)||es[0],others=es.filter(h=>h!==top).slice(0,2),thumbs=hist.filter(h=>h.thumb).slice(-4).reverse(),ims=await Promise.all(thumbs.map(h=>imgL(h.thumb)));
+ if(!top){g.font='bold 40px Georgia,serif';wrap(g,'REDAÇÃO DORME: GATA AINDA NÃO PESQUISOU NADA',54,250,690,48,3)}
+ else{g.font='bold 42px Georgia,serif';wrap(g,top.disc?'GRANDE DESCOBERTA: GATA CONECTA OS PONTOS!':top.q.toUpperCase(),54,232,690,48,3);
+  const im=top.thumb?await imgL(top.thumb):null;let tx=54;if(im){g.drawImage(im,54,400,300,225);g.strokeRect(54,400,300,225);tx=374}
+  g.font='20px Georgia,serif';wrap(g,top.resumo,tx,425,im?372:690,29,9);g.font='italic 18px Georgia,serif';wrap(g,'“'+top.pensamento+'” — Mimi, repórter',tx,im?690:700,372,25,3)}
+ g.fillRect(44,740,W-88,2);others.forEach((h,i)=>{const x=54+i*370;g.font='bold 20px Georgia,serif';wrap(g,h.q,x,775,330,24,2);g.font='15px Georgia,serif';wrap(g,h.resumo,x,830,330,20,5)});
+ g.fillRect(44,930,W-88,2);g.font='bold 18px Georgia,serif';g.fillText('GALERIA DA FLORESTA',54,956);ims.forEach((im,i)=>{if(im)g.drawImage(im,54+i*130,966,120,90)});
+ g.font='16px Georgia,serif';g.fillText(nRes()+' pesquisas no diário',580,1000);g.fillText(pack.length+' itens na mochila',580,1024);g.fillText('Previsão: '+(raining?'chuva':'sol e petiscos'),580,1048);
+ const url=c.toDataURL('image/png');$('#npi').src=url;$('#npd').href=url;$('#np').style.display='flex'}
+$('#newsb').onclick=paper;$('#npc').onclick=()=>$('#np').style.display='none';
+// TikTok
+function setTT(on){ttOn=on;document.body.classList.toggle('tt',on);rs();if(on)say('Modo gravação ligado! 🎬')}
+$('#ttb').onclick=()=>setTT(true);$('#ttx').onclick=()=>setTT(false);
+// laser, novelo, salmão
+function ground(e){const r=cv.getBoundingClientRect();rc.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height)*2+1},cam);const o=rc.ray.origin,d=rc.ray.direction;if(d.y>=0)return null;const t=-o.y/d.y;return new THREE.Vector3(cl(o.x+d.x*t,-9,9),0,cl(o.z+d.z*t,-5,8))}
+cv.addEventListener('pointermove',e=>{if(laserOn){const p=ground(e);if(p)lz.copy(p)}});
+async function laserPlay(){setEmo('empolgado');say('O PONTO VERMELHO!!! 🔴');spd=5.2;const t0=performance.now();
+ while(laserOn&&performance.now()-t0<30000){go(lz.x,lz.z);if(cat.position.distanceTo(_lz.set(lz.x,0,lz.z))<.7&&Math.random()<.25)await tw(.4,p=>{cat.position.y=Math.sin(p*Math.PI)*.7});else await sl(120)}
+ spd=2.2;laserOn=false;ldot.visible=false;$('#lasb').classList.remove('on');setEmo('feliz');say('Nunca consigo pegar... mas é divertido! 😸')}
+$('#lasb').onclick=()=>{laserOn=!laserOn;$('#lasb').classList.toggle('on',laserOn);ldot.visible=laserOn;if(laserOn){evQ.push(laserPlay);if(!busy)skip=true}};
+async function yarnPlay(){yarnM.visible=true;setEmo('empolgado');say('UM NOVELO!!! 🧶');spd=4.5;let x=rnd(-3,3),z=rnd(1,6);const sx=cat.position.x-3,sz=cat.position.z+2;
+ await tw(.8,p=>yarnM.position.set(sx+(x-sx)*p,.22+Math.sin(p*Math.PI)*1.8,sz+(z-sz)*p));
+ for(let i=0;i<4;i++){await go(x-.7,z-.7);face(Math.PI/4);await sl(250);const nx=cl(x+rnd(-4,4),-6,6),nz=cl(z+rnd(-3,3),0,7),ox=x,oz=z;
+  await tw(.9,p=>{yarnM.position.set(ox+(nx-ox)*p,.22+Math.abs(Math.sin(p*9))*.3*(1-p),oz+(nz-oz)*p);yarnM.rotation.x=p*12});x=nx;z=nz;say(pk(['Pega! Pega!','Meu novelo!','Não foge!']))}
+ await go(x-.5,z);tg.sit=.6;await sl(1200);tg.sit=0;yarnM.visible=false;spd=2.2;setEmo('feliz');say('Eu venci o novelo. 😼')}
+$('#yarnb').onclick=()=>{evQ.push(yarnPlay);if(!busy)skip=true};$('#salm').onclick=()=>feed(1);
+// sonho
+function drawDream(t){const g=dctx;g.clearRect(0,0,128,128);g.fillStyle='rgba(255,255,255,.55)';g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.ellipse(64,50,56,40,0,0,7);g.fill();g.stroke();
+ for(const[x,y,r]of[[40,100,8],[28,115,5]]){g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke()}
+ g.save();g.beginPath();g.ellipse(64,50,52,36,0,0,7);g.clip();
+ if(dreamT===0){for(let i=0;i<3;i++){const x=(t*40+i*45)%150-10,y=38+Math.sin(t*3+i)*8+i*10;g.fillStyle='#ff9800';g.beginPath();g.ellipse(x,y,12,6,0,0,7);g.fill();g.beginPath();g.moveTo(x-10,y);g.lineTo(x-20,y-7);g.lineTo(x-20,y+7);g.fill()}}
+ else if(dreamT===1){g.font='18px sans-serif';g.fillStyle='#fdd835';for(let i=0;i<6;i++){g.globalAlpha=.5+.5*Math.sin(t*4+i*2);g.fillText('★',22+i*16+((i*37)%10),32+((i*29)%40))}}
+ else{const x=64+Math.sin(t*2)*25,y=56-Math.abs(Math.sin(t*4))*26;g.fillStyle='#e53935';g.beginPath();g.arc(x,y,13,0,7);g.fill();g.strokeStyle='#ffcdd2';g.lineWidth=2;g.beginPath();g.arc(x,y,8,.5,3);g.stroke()}
+ g.restore();dtex.needsUpdate=true}
+// estações
+const SEAS={verao:{g:0x5fa04e,d:0x87ceeb,u:0xff8a65,l:[0x2e7d32,0x388e3c]},primavera:{g:0x7bd16f,d:0x8fe0ff,u:0xffab91,l:[0x66bb6a,0x9ccc65],p:0xffc1e3,sp:.7},outono:{g:0xa8843f,d:0xe0b890,u:0xff7043,l:[0xd84315,0xf9a825],p:0xff8f00,sp:1.2},inverno:{g:0xeef5f8,d:0xcfd8dc,u:0xb0bec5,l:[0x2e5d4b,0x3f7a63],p:0xffffff,sp:1.6},neon:{g:0x1a1030,d:0x120a2e,u:0x2a0a4a,l:[0xff00e5,0x00e5ff]}};
+function setSeason(v){if(!SEAS[v])v='verao';const o=SEAS[v];seas=v;gr.material.color.setHex(o.g);DAY.setHex(o.d);DUSK.setHex(o.u);
+ leaves.forEach((m,i)=>{m.color.setHex(o.l[i%2]);m.emissive.setHex(v==='neon'?o.l[i%2]:0);if(v==='neon')m.emissive.multiplyScalar(.5)});
+ grid.visible=v==='neon';pts.visible=!!o.p;if(o.p){pm.color.setHex(o.p);pm.size=v==='inverno'?.16:.24}scarf.visible=v==='inverno';$('#seas').value=v;try{localStorage.setItem('mimi_season',v)}catch(e){}
+ if(v==='primavera'&&!bflies.length&&!raining)startBflies()}
+function updSeason(dt){const o=SEAS[seas],sp=o.p?o:(emo==='pensativo'&&!raining?{p:0x9a6b3a,sp:.7}:null),a=pg.attributes.position.array;pts.visible=!!sp;if(!sp)return;pm.color.setHex(sp.p);pm.size=seas==='inverno'?.16:.24;for(let i=0;i<NP;i++){const j=i*3;a[j+1]-=sp.sp*dt*(1.2+(i%5)*.15);a[j]+=Math.sin(T*.8+i)*.4*dt;if(a[j+1]<0){a[j+1]=14;a[j]=rnd(-15,15);a[j+2]=rnd(-10,12)}}pg.attributes.position.needsUpdate=true}
+$('#seas').onchange=e=>setSeason(e.target.value);
+// atualização por frame
+function updCat2(dt){speakT=Math.max(0,speakT-dt);const k=Math.min(1,dt*5);fxE+=((zm?1:0)-fxE)*k;fxP+=((zm||wig?1:0)-fxP)*k;
+ ears.forEach(e=>{e.rotation.x=-fxE});tailM.forEach(m=>m.scale.set(1+fxP*.9,1,1+fxP*.9));
+ cat.rotation.z=zm?Math.sin(T*6)*.18:wig?Math.sin(T*26)*.08:0;torso.rotation.y=wig?Math.sin(T*26)*.22:0;
+ if(laserOn)ldot.position.set(lz.x,.08,lz.z);
+ const asleep=pose.sleep>.8;dream.visible=asleep;if(asleep){head.getWorldPosition(_hp);dream.position.set(_hp.x,_hp.y+1.3,_hp.z);dA+=dt;if(dA>.1){dA=0;drawDream(T)}}}
+let evT=rnd(40,70);setInterval(()=>{evT-=3;if(evT>0||evQ.length>1||raining)return;evT=rnd(60,110);evQ.push(pk([zoomies,visit,visit,knock]));if(!busy)skip=true},3000);
+let sv0=null;try{sv0=localStorage.getItem('mimi_season')}catch(e){}setSeason(sv0||'verao');
+// ===== mapa mental, hiperfoco, conclusões, mundo vivo, humor, olhar, filme, timelapse =====
+let hfocus=null,propM=null,filmOn=false,mx=0,my=0,hasM=false,moodH=0,moodD=0,moodP=0,flash=0,flashT=rnd(5,9),bCool=0,pfT=1,pfP=-1;
+const WHITE=new THREE.Color(0xffffff),concl=[];
+const TN={espaco:'espaço',mar:'oceano',natureza:'natureza',tecnologia:'tecnologia'};
+const THEMES2=[['espaco',/espa[cç]o|astro|estrela|planeta|gal[aá]xia|\blua\b|buraco negro|foguete|telesc|cosmo/],['mar',/\bmar\b|oceano|peixe|polvo|baleia|tubar|lula|coral|mergulh|\báguas?\b/],['tecnologia',/rob[oô]|inven[cç]|tecnolog|computador|m[aá]quina|futuro|internet|intelig[eê]ncia/],['natureza',/planta|flor|cogumel|[aá]rvore|floresta|folha|inset|abelha|borbolet|p[aá]ssaro|\bave\b|animal|rato|fungo/]];
+function themeOf(h){const t=((h.q||'')+' '+(h.resumo||'')).toLowerCase();for(const[n,r]of THEMES2)if(r.test(t))return n;return null}
+const STOP=new Set(['sobre','pesquisa','porque','existem','quando','então','ainda','muito','também','algumas','sempre','estão','quais','qual','mesmo','coisa','outros','outras','pesquisou','descobrir','segundo','depois','antes','todos','todas','pode','podem','mundo','modo','demo']);
+function autoLink(d){const tk=s=>new Set((String(s||'').toLowerCase().match(/[a-zà-ú]{5,}/g)||[]).filter(w=>!STOP.has(w))),a=tk(d.q+' '+d.resumo);let best=null,bw='';
+ for(const h of hist.filter(h=>!h.disc).slice(-20).reverse()){const b=tk(h.q+' '+h.resumo);for(const w of a)if(b.has(w)&&w.length>bw.length){bw=w;best=h}}
+ if(best&&best.id){d.sim=best.id;d.simWord=bw}}
+// hiperfoco
+const FOC={};{const mk=(n,f)=>{const g=new THREE.Group();g.visible=false;head.add(g);f(g);FOC[n]=g};
+ mk('espaco',g=>{B(new THREE.SphereGeometry(.44,14,10),new THREE.MeshLambertMaterial({color:0x9be7ff,transparent:true,opacity:.35}),0,.02,.02,g);B(new THREE.CylinderGeometry(.34,.38,.08,14),M(0xeceff1),0,-.26,0,g)});
+ mk('mar',g=>{B(new THREE.CylinderGeometry(.3,.32,.16,14),M(0xffffff),0,.36,0,g);B(new THREE.CylinderGeometry(.33,.33,.04,14),M(0x1565c0),0,.3,0,g);B(new THREE.SphereGeometry(.05,6,6),M(0xd32f2f),0,.47,0,g)});
+ mk('natureza',g=>{B(new THREE.CylinderGeometry(.5,.5,.03,16),M(0xe0c068),0,.33,0,g);B(new THREE.SphereGeometry(.24,10,6,0,6.28,0,1.57),M(0xe0c068),0,.34,0,g);B(new THREE.CylinderGeometry(.25,.25,.05,12),M(0x2e7d32),0,.36,0,g)});
+ mk('tecnologia',g=>{B(new THREE.SphereGeometry(.3,12,8,0,6.28,0,1.57),M(0x42a5f5),0,.3,0,g);propM=new THREE.Group();propM.position.y=.6;g.add(propM);B(new THREE.BoxGeometry(.5,.015,.06),M(0xffeb3b),0,0,0,propM);B(new THREE.BoxGeometry(.06,.015,.5),M(0xffeb3b),0,0,0,propM)})}
+const FOCQ={espaco:['Aquela pedra parece um meteorito! ☄️','Esse cogumelo é uma nave espacial pousada.','O sol é só uma estrela bem pertinho. Suspeito.','Aquela flor tem cara de planeta de pétalas.'],mar:['A grama balança como algas... 🌊','Aquela nuvem parece uma baleia!','Será que as pedras são corais velhos?','O vento está fazendo ondas no capim.'],natureza:['Cada folha aqui tem uma história secreta. 🌿','Aquela árvore é um prédio de passarinhos!','Os cogumelos conversam por baixo da terra, sabia?','As flores são os outdoors das abelhas.'],tecnologia:['A cauda da borboleta parece um circuito. 🤖','Aquela pedra quer virar robô, eu sinto.','O vento é o Wi-Fi da floresta!','Essa clareira precisa de uma atualização de software.']};
+function showFocus(){const e=$('#fz');e.style.display=hfocus?'block':'none';e.textContent=hfocus?'🔭 Hiperfoco: '+TN[hfocus]:''}
+function updFocus(silent){const l3=hist.filter(h=>!h.disc).slice(-3),nf=l3.length===3&&l3[0].tema&&l3.every(h=>h.tema===l3[0].tema)?l3[0].tema:null;if(nf===hfocus)return;const old=hfocus;hfocus=nf;wear();showFocus();
+ if(!silent){if(nf){setEmo('empolgado');say('MODO HIPERFOCO: '+TN[nf]+'! Agora tudo me lembra isso! 🔭')}else if(old)say('Saí do hiperfoco... que fome!')}}
+setInterval(()=>{if(hfocus&&!raining&&Math.random()<.8)say(pk(FOCQ[hfocus]))},30000);
+// conclusões
+const DEMOC=['Concluí que ronronar é o remédio caseiro mais fofo do mundo.','Concluí que peixes são gatos que escolheram viver na água.','Concluí que pássaros têm GPS no bico e não contam para ninguém.','Concluí que o ponto vermelho é o maior mistério da humanidade.','Concluí que humanos complicam tudo, menos caixas de papelão.','Concluí que a Lua é a bola de lã do universo.','Concluí que ratos riem de mim às escondidas.','Concluí que borboletas são folhas que aprenderam a voar.','Concluí que o céu laranja é o jeito do dia pedir uma soneca.'];
+const demoConc=(demo,q)=>{const i=DEMO.indexOf(demo);return i>=0?DEMOC[i]:'Concluí que "'+String(q).replace(/\?$/,'').slice(0,50)+'" ainda esconde muita coisa.'};
+function saveConcl(){try{persist('mimi_concl',JSON.stringify(concl.slice(-60)))}catch(e){}}
+function renderConcl(){const l=$('#ccl');$('#tabC').textContent='💡 Conclusões ('+concl.length+')';l.innerHTML=concl.length?[...concl].reverse().map(c=>`<div class="en open"><b>💡 ${esc(c.t)}</b><div class="h" style="margin-top:3px">${esc(c.q||'')} · ${esc(c.time||'')}</div></div>`).join(''):'<div style="padding:8px;font-size:12px;opacity:.85">A Mimi ainda não formou opiniões… 🐾</div>'}
+function pushConcl(t,q){t=String(t||'').trim().slice(0,140);if(t.length<8||concl.some(c=>c.t===t))return;concl.push({t,q:String(q||'').slice(0,70),time:nowS()});saveConcl();renderConcl()}
+// mundo vivo
+const TEL=new THREE.Group(),POND=new THREE.Group(),MUSH=new THREE.Group(),GM=[];[TEL,POND,MUSH].forEach(g=>{g.visible=false;S.add(g)});
+// tripé de madeira: três pernas retas convergindo no mesmo ponto
+for(let i=0;i<3;i++){const a=i/3*6.28+.35;beam([Math.cos(a)*.72,0,Math.sin(a)*.72],[0,.98,0],.055,.055,M(0x5d4037),TEL)}
+B(new THREE.CylinderGeometry(.1,.12,.12,10),M(0x37474f),0,1.0,0,TEL);B(new THREE.CylinderGeometry(.035,.035,.34,8),M(0x37474f),0,1.15,0,TEL);
+// luneta alinhada em um único eixo
+const tube=new THREE.Group();tube.position.set(0,1.22,0);tube.rotation.z=.9;TEL.add(tube);
+B(new THREE.CylinderGeometry(.13,.11,1,14),M(0xeceff1),0,0,0,tube);
+B(new THREE.CylinderGeometry(.155,.145,.26,14),M(0x37474f),0,.57,0,tube);
+B(new THREE.CylinderGeometry(.115,.115,.025,14),new THREE.MeshBasicMaterial({color:0x81d4fa}),0,.71,0,tube);
+B(new THREE.CylinderGeometry(.055,.045,.2,10),M(0x263238),0,-.55,0,tube);
+B(new THREE.CylinderGeometry(.07,.07,.035,10),M(0x90a4ae),0,-.65,0,tube);
+B(new THREE.CylinderGeometry(.026,.026,.32,8),M(0x263238),.2,.1,0,tube);
+B(new THREE.CylinderGeometry(.04,.04,.05,8),M(0x90a4ae),.2,.27,0,tube);
+TEL.position.set(-7,0,3.8);
+B(new THREE.CylinderGeometry(1.5,1.5,.06,24),new THREE.MeshLambertMaterial({color:0x4aa3df}),0,.04,0,POND);for(let i=0;i<10;i++){const a=i/10*6.28;B(new THREE.SphereGeometry(.2,6,5),M(0x9e9e9e),Math.cos(a)*1.55,.1,Math.sin(a)*1.55,POND)}
+const pfish=B(new THREE.SphereGeometry(.12,8,6),M(0xff7043),0,.1,0,POND);pfish.scale.set(1.6,.8,.8);POND.position.set(8,0,2.6);
+for(let i=0;i<6;i++){const x=(i<3?-9:9.5)+rnd(-.6,.6),z=-2.5+rnd(-1.2,1.2)+(i%3),col=pk([0x00ffcc,0xff4dff,0x7cffea]);B(new THREE.CylinderGeometry(.05,.07,.35,6),M(0xf5ecd7),x,.17,z,MUSH);GM.push(B(new THREE.SphereGeometry(.2,10,6,0,6.28,0,1.57),new THREE.MeshLambertMaterial({color:col,emissive:col,emissiveIntensity:.8,side:THREE.DoubleSide}),x,.35,z,MUSH))}
+const WORLD=[[TEL,/espa[cç]o|astro|estrela|planeta|gal[aá]xia|\blua\b|buraco negro|telesc/,'Apareceu um mini-telescópio perto das pedras! 🔭'],[POND,/peixe|oceano|polvo|baleia|tubar|\bmar\b|lula|coral/,'Surgiu um laguinho com um peixinho pulando! 🐟'],[MUSH,/cogumel|fungo/,'Nasceram cogumelos brilhantes perto das árvores! 🍄']];
+function unlockWorld(txt,ann){const t=String(txt||'').toLowerCase();for(const[g,rx,msg]of WORLD)if(!g.visible&&rx.test(t)){g.visible=true;if(ann){g.scale.setScalar(.01);tw(.9,p=>g.scale.setScalar(.01+.99*p));say(msg)}}}
+function updWorld(dt){if(POND.visible){pfT-=dt;if(pfP<0&&pfT<=0){pfP=0;pfT=rnd(2,4)}if(pfP>=0){pfP+=dt/.9;if(pfP>=1){pfP=-1;pfish.position.set(0,.1,0)}else pfish.position.set((pfP-.5)*1.6,.1+Math.sin(pfP*Math.PI)*.8,0)}}
+ if(MUSH.visible)GM.forEach((c,i)=>{c.material.emissiveIntensity=.6+.4*Math.sin(T*2+i)});if(propM&&FOC.tecnologia.visible)propM.rotation.y+=dt*12}
+// clima pelas emoções
+function updMood(dt){const k=Math.min(1,dt*.8);moodH+=((emo==='feliz'||emo==='empolgado'?1:0)-moodH)*k;moodD+=((emo==='desconfiado'?1:0)-moodD)*k;moodP+=((emo==='pensativo'?1:0)-moodP)*k;
+ S.fog.near=28-18*moodP;S.fog.far=75-30*moodP;flashT-=dt;if(flashT<=0){flashT=rnd(5,11);if(moodD>.5)flash=1}flash=Math.max(0,flash-dt*3);
+ if(moodH>.6&&!bflies.length&&!raining&&Date.now()>bCool){bCool=Date.now()+150000;startBflies()}}
+// olhar acompanha o mouse
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=-((e.clientY-r.top)/r.height)*2+1;hasM=true});
+function updLook(dt){const idle=!walking&&!mv&&pose.sleep<.5&&!zm&&!wig&&purr<=0;let yaw=0;
+ if(idle&&hasM){rc.setFromCamera({x:mx,y:my},cam);const o=rc.ray.origin,d=rc.ray.direction;if(d.y<-.01){const t=(1-o.y)/d.y;if(t>0)yaw=cl(ang(Math.atan2(o.x+d.x*t-cat.position.x,o.z+d.z*t-cat.position.z)-cat.rotation.y),-1.1,1.1)}}
+ const k=Math.min(1,dt*4);head.rotation.y+=((idle?yaw*.8:0)-head.rotation.y)*k;eyes.forEach((e,i)=>{e.position.x+=(((i?.13:-.13)+yaw*.025)-e.position.x)*k})}
+// modo filme
+setInterval(()=>{if(!filmOn)return;const m=scr.mode;let shot='wide';if(painting.p>0&&painting.p<1&&tg.paw>.5)shot='easel';else if(m==='type'||m==='search')shot='shoulder';else if(m==='read')shot='desk';if(cine!==shot)setCine(shot)},400);
+$('#filmb').onclick=()=>{filmOn=!filmOn;$('#filmb').classList.toggle('on',filmOn);if(!filmOn&&!busy)setCine(null);say(filmOn?'Ação! 🎬 Câmera diretora ligada.':'Corta! Fim do filme.')};
+// timelapse
+const isToday=h=>h.ts?new Date(h.ts).toDateString()===new Date().toDateString():(h.time||'').startsWith(new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}));
+async function timelapse(){const L=hist.filter(h=>h.thumb&&isToday(h));if(!L.length){toast('Nenhuma pintura de hoje ainda para o timelapse.');return}
+ const ov=$('#tl'),im=$('#tli'),ct=$('#tlc'),dt=Math.max(80,Math.min(700,5000/L.length));ov.style.display='flex';
+ for(let i=0;i<L.length;i++){im.src=L[i].thumb;ct.textContent='🎞 '+(i+1)+'/'+L.length+' · '+String(L[i].q).slice(0,60);await sl(dt)}await sl(700);ov.style.display='none'}
+$('#tlb').onclick=timelapse;
+// petisco no chão
+async function treatPlay(){const m=new THREE.Group();B(new THREE.SphereGeometry(.16,10,8),M(0xff8f00),0,0,0,m).scale.set(1.6,.8,.8);B(new THREE.ConeGeometry(.1,.2,4),M(0xff6f00),-.28,0,0,m).rotation.z=Math.PI/2;S.add(m);
+ const x=rnd(-3,3),z=rnd(2.5,6),sx=cat.position.x+3,sz=cat.position.z+3;m.position.set(sx,3,sz);await tw(.7,p=>m.position.set(sx+(x-sx)*p,.14+2.86*(1-p)*(1-p),sz+(z-sz)*p));
+ setEmo('empolgado');say('UM PEIXINHO!!! 🐠');spd=5;await go(x,z-.6);spd=2.2;face(0);tg.eat=1;await sl(1000);tg.eat=0;S.remove(m);hunger=Math.max(0,hunger-15);lv.feliz=Math.min(100,lv.feliz+15);setEmo('feliz');say('Delícia! Agora volto a estudar. 😸');await sl(800)}
+$('#treatb').onclick=()=>{evQ.push(treatPlay);if(!busy)skip=true};
+const dreamFor=()=>{const t=(hist.filter(h=>!h.disc).slice(-1)[0]||{}).tema;return t==='mar'?0:t==='espaco'?1:t==='tecnologia'?2:Math.floor(rnd(0,3))};
+// quadro de detetive
+async function board(){const L=hist.slice(-14),W=900,HH=560,c=$('#bdc');c.width=W;c.height=HH;const g=c.getContext('2d'),n=L.length;
+ g.fillStyle='#8d6e4a';g.fillRect(0,0,W,HH);for(let i=0;i<600;i++){g.fillStyle='rgba('+(60+Math.random()*60|0)+',40,20,.18)';g.fillRect(Math.random()*W,Math.random()*HH,2,2)}
+ if(!n){g.fillStyle='#fff';g.font='bold 26px Georgia';g.fillText('A Mimi ainda não pesquisou nada...',220,280);$('#bd').style.display='flex';return}
+ const key=(h,i)=>h.id||('i'+i),pos=L.map((h,i)=>({x:75+i*(W-150)/Math.max(1,n-1),y:130+(i%2?170:0)+(((h.id||i*7919)%97)/97)*70})),idx=new Map(L.map((h,i)=>[key(h,i),i])),ed=[];
+ L.forEach((h,i)=>{if(h.disc){let k=0;for(let j=i-1;j>=0&&k<3;j--)if(!L[j].disc){ed.push([j,i,'d']);k++}}else if(h.parent&&idx.has(h.parent))ed.push([idx.get(h.parent),i,'p']);else if(h.sim&&idx.has(h.sim))ed.push([idx.get(h.sim),i,'s',h.simWord]);else if(i>0)ed.push([i-1,i,'c'])});
+ const ST={p:['#d32f2f',4,[]],s:['#ffd54f',3,[8,6]],d:['#ffeb3b',3,[]],c:['#3e2723',2,[3,5]]};
+ for(const[a,b,t,w]of ed){const[col,lw,dash]=ST[t],P1=pos[a],P2=pos[b];g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash);g.beginPath();g.moveTo(P1.x,P1.y-60);g.quadraticCurveTo((P1.x+P2.x)/2,Math.max(P1.y,P2.y)-20,P2.x,P2.y-60);g.stroke();
+  if(w){g.setLineDash([]);g.fillStyle='#fff8e1';g.font='italic 12px Georgia';g.fillText(w,(P1.x+P2.x)/2-20,Math.max(P1.y,P2.y)-24)}}g.setLineDash([]);
+ const ims=await Promise.all(L.map(h=>h.thumb?imgL(h.thumb):null));
+ L.forEach((h,i)=>{const p=pos[i];g.save();g.translate(p.x,p.y);g.rotate(Math.sin(i*5)*.08);g.fillStyle=h.disc?'#fff59d':'#fffdf5';g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=8;g.fillRect(-55,-60,110,125);g.shadowBlur=0;
+  if(ims[i])g.drawImage(ims[i],-48,-53,96,72);else{g.fillStyle='#ddd';g.fillRect(-48,-53,96,72);g.fillStyle='#555';g.font='28px sans-serif';g.fillText(h.disc?'⭐':'❓',-14,-8)}
+  g.fillStyle='#222';g.font='10px Georgia';wrap(g,String(h.q),-50,32,100,12,3);g.fillStyle='#d32f2f';g.beginPath();g.arc(0,-60,5,0,7);g.fill();g.restore()});
+ $('#bd').style.display='flex'}
+$('#detb').onclick=board;$('#bdx').onclick=()=>$('#bd').style.display='none';
+async function life(){let i=0;while(1){await countdown(rnd(cfg.min,cfg.max)*P_().k);busy=true;$('#cd').textContent='🐾 Mimi está ocupada...';
+ try{let ate=false;if(evQ.length){const f=evQ.shift();await f();ate=true}else if(rainReq&&raining){await shelterAct();ate=true}else if(huntReq){await hunt();ate=true}else if(bflyReq&&bflies.length){await chase();ate=true}else if((hunger>=70&&Date.now()>noBeg)||(foodLeft>0&&hunger>=35))ate=await eat();if(!ate){if(userQ.length){await research();await paintAct()}else await[explore,research,paintAct,rest][i++%4]()}}catch(e){console.error(e)}setCine(null);busy=false;if(i%4===3&&!last)i++}}
+$('#force').onclick=()=>{skip=true};
+// ===== câmera e render =====
+let th=.3,phi=1.15,rd=15;const tgt=new THREE.Vector3(0,1.6,0),P=new Map();
+const _c0=new THREE.Vector3(0,1.6,0),cmP=new THREE.Vector3(),cmL=new THREE.Vector3(),_o=new THREE.Vector3(),_t=new THREE.Vector3(),_a=new THREE.Vector3(),_b=new THREE.Vector3(),curLook=new THREE.Vector3(0,1.6,0),CIN={desk:[[-2.6,2.5,2.8],[-4.9,2,-.4]],easel:[[2.3,2.6,3],[5,2,-.2]],gallery:[[0,3.6,6.5],[0,2.7,-7.6]],shoulder:[[-3.7,2.5,2.6],[-5,2.1,-1.3]]},CINF={wide:()=>[[cat.position.x*.4,4.2,11.5],[cat.position.x*.6,1.3,cat.position.z*.5]]};let cine=null,cin=0,cineOn=true;
+function setCine(n){if(n&&cin<.02){cmP.copy(cam.position);cmL.copy(curLook)}cine=n}
+$('#cinb').onclick=()=>{cineOn=!cineOn;$('#cinb').textContent='🎬 Cinema: '+(cineOn?'on':'off')};
+const setCam=(dt=0)=>{if(ttOn){tgt.lerp(_f.set(cat.position.x,1.1,cat.position.z),Math.min(1,dt*2.5));const sp=speakT>0;rd+=((sp?3.4:8)-rd)*Math.min(1,dt*2);phi+=((sp?1.35:1.2)-phi)*Math.min(1,dt*2);th+=ang((sp?cat.rotation.y+.4:cat.rotation.y+2.5)-th)*Math.min(1,dt*1.2)}else if(dt)tgt.lerp(_c0,Math.min(1,dt*2));cin+=((cine&&(cineOn||filmOn)?1:0)-cin)*Math.min(1,dt*1.6);
+ if(cine){const[a,l]=CINF[cine]?CINF[cine]():CIN[cine];cmP.lerp(_a.set(...a),Math.min(1,dt*2.2));cmL.lerp(_b.set(...l),Math.min(1,dt*2.2))}
+ const e=cin*cin*(3-2*cin);_o.set(tgt.x+rd*Math.sin(phi)*Math.sin(th),tgt.y+rd*Math.cos(phi),tgt.z+rd*Math.sin(phi)*Math.cos(th));
+ cam.position.copy(_o).lerp(cmP,e);_t.copy(tgt).lerp(cmL,e);curLook.copy(_t);cam.lookAt(_t)};
+const rc=new THREE.Raycaster();let dn=null;
+function tryPet(e){const r=cv.getBoundingClientRect();rc.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height)*2+1},cam);if(rc.intersectObject(cat,true).length)pet()}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);dn=P.size===1?{x:e.clientX,y:e.clientY,t:Date.now()}:null};
+cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;if(P.size===1){th-=(e.clientX-o[0])*.007;phi=cl(phi-(e.clientY-o[1])*.007,.3,1.5)}
+ else{const q=[...P.entries()].find(([k])=>k!==e.pointerId)[1];rd=cl(rd*Math.hypot(o[0]-q[0],o[1]-q[1])/Math.hypot(e.clientX-q[0],e.clientY-q[1]),6,30)}P.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointerup=e=>{const d0=dn;dn=null;P.delete(e.pointerId);if(d0&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)<6&&Date.now()-d0.t<500)tryPet(e)};cv.onpointercancel=e=>{dn=null;P.delete(e.pointerId)};cv.onwheel=e=>{e.preventDefault();rd=cl(rd+e.deltaY*.01,6,30)};
+function rs(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const clk=new THREE.Clock();let T=0,sa=0;const sunDusk=new THREE.Color(0xff9a5a);
+function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clk.getDelta());T+=dt;
+ const k=seas==='neon'?.92:(Math.sin(T*.04)+1)/2;nightK=k;col.copy(DAY).lerp(DUSK,k).lerp(GRAY,Math.min(1,rainI*.65+moodD*.5+moodP*.2)).lerp(WHITE,flash*.5);S.fog.color.copy(col);sun.color.setHex(0xffffff).lerp(sunDusk,k);sun.intensity=(.95-.4*k)*(1-rainI*.5)*(1+moodH*.3)*(1-moodD*.3)+flash*.6;hemi.intensity=(.75-.3*k)*(1-rainI*.2)*(1+moodH*.15)*(1-moodD*.2)+flash*.4;
+ for(let i=tws.length-1;i>=0;i--){const w=tws[i];w.t+=dt;w.f(Math.min(1,w.t/w.d));if(w.t>=w.d){tws.splice(i,1);w.r()}}
+ walking=false;if(mv){const dx=mv.x-cat.position.x,dz=mv.z-cat.position.z,d=Math.hypot(dx,dz);if(d<.08){const r=mv.r;mv=null;r()}else{const s=Math.min(d,spd*dt);cat.position.x+=dx/d*s;cat.position.z+=dz/d*s;H=Math.atan2(dx,dz);walking=true}}
+ cat.rotation.y+=ang(H-cat.rotation.y)*Math.min(1,dt*turnK);
+ for(const n in pose)pose[n]+=(tg[n]-pose[n])*Math.min(1,dt*4);
+ if(walking)wp+=dt*9;torso.rotation.x=-pose.sit*.9+pose.eat*.3;torso.position.y=.7-pose.sit*.2-pose.sleep*.4;
+ head.rotation.x=pose.sleep*.8+Math.sin(T*1.3)*.03+pose.sit*.35+pose.eat*(.6+Math.sin(T*10)*.1);head.position.y=.3-pose.sleep*.1;
+ legs.forEach((g,i)=>{const sw=walking?Math.sin(wp+(i===0||i===3?0:Math.PI))*.7:0;g.rotation.x=-torso.rotation.x+sw+pose.sleep*1.3;g.scale.y=1-pose.sit*.3-pose.sleep*.5;g.rotation.z=0});
+ legs[1].rotation.x+=-pose.paw*(1.7+pawY*.7);legs[1].rotation.z=pose.paw*pawX*.8;
+ tailB.rotation.x=.55-pose.sleep*.3;segs.forEach((s,i)=>{s.rotation.y=Math.sin(T*3-i*.7)*(.18+(walking?.1:0));s.rotation.x=.1});
+ updWx(dt);updBf(dt);updCat2(dt);updLook(dt);updMood(dt);updWorld(dt);updSeason(dt);updFx(dt);updBirds(dt);sa+=dt;if(sa>.1){sa=0;drawScr(T)}setCam(dt);R.render(S,cam)}
+loadMem();setCam();loop();life();
+</script></body></html>
